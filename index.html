@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Interactive settings guide for Panasonic HC-X2 camera — presets, troubleshooting, pre-shoot checklist.">
+<title>Panasonic HC-X2 — Field Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#f5f5f7;--surface:#fff;--surface2:#f5f5f7;--surface3:#e8e8ed;
+  --text-primary:#1d1d1f;--text-secondary:#6e6e73;--text-tertiary:#aeaeb2;
+  --accent:#0071e3;--accent-light:#e8f2fd;--accent-text:#004faa;
+  --success:#28a745;--success-light:#e9f7ee;--success-text:#1a6b2e;
+  --warning:#ff9500;--warning-light:#fff4e6;--warning-text:#a05f00;
+  --danger:#ff3b30;--danger-light:#fff0ef;--danger-text:#c0392b;
+  --info:#5856d6;--info-light:#f0efff;--info-text:#3634a3;
+  --border:rgba(0,0,0,.08);--border-strong:rgba(0,0,0,.14);
+  --shadow-sm:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --shadow-md:0 4px 16px rgba(0,0,0,.08),0 2px 6px rgba(0,0,0,.05);
+  --shadow-lg:0 12px 40px rgba(0,0,0,.12),0 4px 12px rgba(0,0,0,.06);
+  --r-sm:8px;--r-md:12px;--r-lg:16px;--r-xl:20px;
+}
+[data-theme="dark"]{
+  --bg:#000;--surface:#1c1c1e;--surface2:#2c2c2e;--surface3:#3a3a3c;
+  --text-primary:#f5f5f7;--text-secondary:#aeaeb2;--text-tertiary:#636366;
+  --accent:#2997ff;--accent-light:#001f3f;--accent-text:#82c5ff;
+  --success:#32d74b;--success-light:#0a2e12;--success-text:#32d74b;
+  --warning:#ff9f0a;--warning-light:#2d1a00;--warning-text:#ff9f0a;
+  --danger:#ff453a;--danger-light:#2d0a0a;--danger-text:#ff453a;
+  --info:#bf5af2;--info-light:#1e0d2e;--info-text:#bf5af2;
+  --border:rgba(255,255,255,.08);--border-strong:rgba(255,255,255,.14);
+  --shadow-sm:0 1px 3px rgba(0,0,0,.3);--shadow-md:0 4px 16px rgba(0,0,0,.4);
+  --shadow-lg:0 12px 40px rgba(0,0,0,.5);
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#000;--surface:#1c1c1e;--surface2:#2c2c2e;--surface3:#3a3a3c;
+    --text-primary:#f5f5f7;--text-secondary:#aeaeb2;--text-tertiary:#636366;
+    --accent:#2997ff;--accent-light:#001f3f;--accent-text:#82c5ff;
+    --success:#32d74b;--success-light:#0a2e12;--success-text:#32d74b;
+    --warning:#ff9f0a;--warning-light:#2d1a00;--warning-text:#ff9f0a;
+    --danger:#ff453a;--danger-light:#2d0a0a;--danger-text:#ff453a;
+    --info:#bf5af2;--info-light:#1e0d2e;--info-text:#bf5af2;
+    --border:rgba(255,255,255,.08);--border-strong:rgba(255,255,255,.14);
+    --shadow-sm:0 1px 3px rgba(0,0,0,.3);--shadow-md:0 4px 16px rgba(0,0,0,.4);
+    --shadow-lg:0 12px 40px rgba(0,0,0,.5);
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:-apple-system,'Inter',sans-serif;background:var(--bg);color:var(--text-primary);line-height:1.6;-webkit-font-smoothing:antialiased;}
+
+.header{background:rgba(255,255,255,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:200;}
+[data-theme="dark"] .header{background:rgba(28,28,30,.85);}
+.header-inner{max-width:960px;margin:0 auto;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;gap:12px;}
+.header-brand{display:flex;align-items:center;gap:10px;}
+.header-logo{width:28px;height:28px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;font-weight:700;flex-shrink:0;}
+.header-title{font-size:15px;font-weight:600;color:var(--text-primary);letter-spacing:-.3px;}
+.header-version{font-size:11px;background:var(--accent-light);color:var(--accent-text);padding:2px 7px;border-radius:100px;font-weight:500;}
+.header-actions{display:flex;align-items:center;gap:6px;}
+.lang-btn{display:flex;align-items:center;gap:5px;background:var(--surface2);border:1px solid var(--border-strong);border-radius:var(--r-md);padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer;color:var(--text-primary);font-family:inherit;transition:all .2s;white-space:nowrap;}
+.lang-btn:hover{background:var(--surface3);}
+.lang-btn .flag{font-size:15px;line-height:1;}
+.lang-btn .code{font-size:11px;letter-spacing:.5px;color:var(--text-secondary);}
+.theme-btn{background:var(--surface2);border:1px solid var(--border-strong);border-radius:var(--r-md);padding:5px 10px;font-size:12px;font-weight:500;cursor:pointer;color:var(--text-secondary);font-family:inherit;transition:all .2s;}
+.theme-btn:hover{background:var(--surface3);color:var(--text-primary);}
+
+.nav{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:52px;z-index:190;overflow-x:auto;scrollbar-width:none;}
+.nav::-webkit-scrollbar{display:none;}
+.nav-inner{max-width:960px;margin:0 auto;padding:0 20px;display:flex;gap:2px;}
+.nav-btn{padding:12px 14px;font-size:13px;font-weight:500;cursor:pointer;color:var(--text-secondary);background:transparent;border:none;border-bottom:2px solid transparent;font-family:inherit;transition:all .2s;white-space:nowrap;margin-bottom:-1px;}
+.nav-btn:hover{color:var(--text-primary);}
+.nav-btn.active{color:var(--accent);border-bottom-color:var(--accent);}
+
+.hero{max-width:960px;margin:0 auto;padding:52px 20px 40px;text-align:center;}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:var(--accent-light);color:var(--accent-text);font-size:12px;font-weight:500;padding:5px 14px;border-radius:100px;margin-bottom:22px;border:1px solid rgba(0,113,227,.15);}
+.hero h1{font-size:clamp(30px,5vw,52px);font-weight:600;letter-spacing:-1.5px;line-height:1.1;color:var(--text-primary);margin-bottom:16px;}
+.hero h1 span{color:var(--accent);}
+.hero p{font-size:17px;color:var(--text-secondary);max-width:520px;margin:0 auto 32px;font-weight:300;line-height:1.55;}
+.search-wrap{max-width:540px;margin:0 auto;position:relative;}
+.search-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--text-tertiary);pointer-events:none;font-size:16px;}
+.search-input{width:100%;padding:14px 16px 14px 44px;border-radius:var(--r-xl);border:1px solid var(--border-strong);background:var(--surface);color:var(--text-primary);font-size:15px;font-family:inherit;box-shadow:var(--shadow-md);transition:all .2s;outline:none;}
+.search-input:focus{border-color:var(--accent);box-shadow:var(--shadow-md),0 0 0 3px rgba(0,113,227,.15);}
+.search-input::placeholder{color:var(--text-tertiary);}
+.search-hint{font-size:12px;color:var(--text-tertiary);margin-top:8px;}
+kbd{background:var(--surface2);border:1px solid var(--border-strong);border-radius:4px;padding:1px 5px;font-size:11px;font-family:monospace;}
+
+.stats{max-width:960px;margin:32px auto 0;padding:0 20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:14px 20px;text-align:center;box-shadow:var(--shadow-sm);min-width:110px;}
+.stat-num{font-size:22px;font-weight:600;color:var(--text-primary);letter-spacing:-.5px;}
+.stat-label{font-size:11px;color:var(--text-secondary);margin-top:2px;}
+
+.main{max-width:960px;margin:32px auto 0;padding:0 20px 80px;}
+.section{display:none;}.section.active{display:block;}
+.section-hdr{margin-bottom:24px;}
+.section-hdr h2{font-size:22px;font-weight:600;letter-spacing:-.5px;color:var(--text-primary);margin-bottom:4px;}
+.section-hdr p{font-size:14px;color:var(--text-secondary);}
+
+.setup-banner{background:linear-gradient(135deg,#0071e3 0%,#5856d6 100%);border-radius:var(--r-xl);padding:24px 28px;margin-bottom:28px;color:#fff;box-shadow:0 8px 32px rgba(0,113,227,.25);}
+.setup-banner h3{font-size:16px;font-weight:600;margin-bottom:6px;}
+.setup-banner p{font-size:13px;opacity:.85;margin-bottom:16px;}
+.setup-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;}
+.setup-step{background:rgba(255,255,255,.15);border-radius:var(--r-md);padding:10px 14px;border:1px solid rgba(255,255,255,.2);}
+.setup-step-num{font-size:10px;opacity:.7;font-weight:500;margin-bottom:3px;}
+.setup-step-val{font-size:13px;font-weight:600;font-family:'SF Mono','Menlo',monospace;}
+
+.items-list{display:flex;flex-direction:column;gap:8px;}
+.item{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-sm);transition:box-shadow .2s;}
+.item:hover{box-shadow:var(--shadow-md);}
+.item-hdr{display:flex;align-items:center;gap:10px;padding:14px 18px;cursor:pointer;user-select:none;}
+.item-dot{width:8px;height:8px;border-radius:50%;background:var(--text-tertiary);flex-shrink:0;transition:background .2s;}
+.item.open .item-dot{background:var(--accent);}
+.item-left{flex:1;min-width:0;}
+.item-name{font-size:13px;font-weight:500;color:var(--text-primary);font-family:'SF Mono','Menlo',monospace;}
+.item-path{font-size:11px;color:var(--text-tertiary);margin-top:2px;}
+.item-badges{display:flex;gap:5px;flex-wrap:wrap;align-items:center;}
+.fav-btn{background:none;border:none;cursor:pointer;font-size:16px;padding:2px;line-height:1;color:var(--text-tertiary);transition:transform .15s;flex-shrink:0;}
+.fav-btn:hover{transform:scale(1.2);}
+.fav-btn.active{color:#ff9500;}
+.chevron{color:var(--text-tertiary);font-size:11px;transition:transform .25s;flex-shrink:0;}
+.item.open .chevron{transform:rotate(90deg);}
+.item-body{display:none;padding:0 18px 16px 36px;}
+.item.open .item-body{display:block;animation:fadeIn .18s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:translateY(0);}}
+.item-desc{font-size:13px;color:var(--text-secondary);line-height:1.65;margin-bottom:10px;}
+.when-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;}
+.when-box{border-radius:var(--r-md);padding:9px 12px;font-size:12px;line-height:1.5;}
+.when-yes{background:var(--success-light);border:1px solid rgba(40,167,69,.15);}
+.when-yes-title{color:var(--success-text);font-weight:600;margin-bottom:3px;}
+.when-yes p{color:var(--success-text);opacity:.9;}
+.when-no{background:var(--danger-light);border:1px solid rgba(255,59,48,.15);}
+.when-no-title{color:var(--danger-text);font-weight:600;margin-bottom:3px;}
+.when-no p{color:var(--danger-text);opacity:.9;}
+.item-tip{font-size:12px;color:var(--success-text);background:var(--success-light);border:1px solid rgba(40,167,69,.15);border-radius:var(--r-md);padding:9px 12px;line-height:1.55;margin-bottom:8px;display:flex;gap:7px;align-items:flex-start;}
+.item-default{font-size:11px;color:var(--text-tertiary);display:flex;align-items:center;gap:6px;}
+.default-val{background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-family:monospace;font-size:11px;color:var(--text-secondary);}
+
+.badge{font-size:10px;font-weight:500;padding:2px 8px;border-radius:100px;white-space:nowrap;}
+.b-must{background:var(--danger-light);color:var(--danger-text);border:1px solid rgba(255,59,48,.2);}
+.b-important{background:var(--warning-light);color:var(--warning-text);border:1px solid rgba(255,149,0,.2);}
+.b-tip{background:var(--success-light);color:var(--success-text);border:1px solid rgba(40,167,69,.2);}
+.b-protip{background:var(--info-light);color:var(--info-text);border:1px solid rgba(88,86,214,.2);}
+.b-safe{background:var(--surface2);color:var(--text-secondary);border:1px solid var(--border-strong);}
+.b-caution{background:#fff0ef;color:#c0392b;border:1px solid rgba(192,57,43,.2);}
+
+.presets-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-bottom:28px;}
+.preset-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r-xl);padding:20px;cursor:pointer;transition:all .2s;box-shadow:var(--shadow-sm);}
+.preset-card:hover{box-shadow:var(--shadow-md);transform:translateY(-1px);border-color:var(--accent);}
+.preset-icon{font-size:28px;margin-bottom:10px;}
+.preset-name{font-size:15px;font-weight:600;color:var(--text-primary);margin-bottom:4px;}
+.preset-desc{font-size:12px;color:var(--text-secondary);line-height:1.5;margin-bottom:12px;}
+.preset-settings{display:flex;flex-direction:column;gap:5px;}
+.preset-row{display:flex;justify-content:space-between;align-items:center;font-size:12px;}
+.preset-key{color:var(--text-tertiary);font-family:monospace;}
+.preset-val{font-weight:600;color:var(--accent);font-family:monospace;}
+.preset-actions{display:flex;gap:8px;margin-top:14px;}
+.btn-primary{background:var(--accent);color:#fff;border:none;border-radius:var(--r-md);padding:8px 16px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;transition:all .2s;}
+.btn-primary:hover{opacity:.9;}
+.btn-secondary{background:var(--surface2);color:var(--text-secondary);border:1px solid var(--border-strong);border-radius:var(--r-md);padding:8px 16px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;transition:all .2s;}
+.btn-secondary:hover{background:var(--surface3);color:var(--text-primary);}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--text-primary);color:var(--bg);padding:10px 20px;border-radius:var(--r-xl);font-size:13px;font-weight:500;z-index:1000;transition:transform .3s ease;box-shadow:var(--shadow-lg);white-space:nowrap;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+.trouble-list{display:flex;flex-direction:column;gap:12px;}
+.trouble-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-sm);}
+.trouble-hdr{display:flex;align-items:center;gap:12px;padding:16px 18px;cursor:pointer;}
+.trouble-hdr:hover{background:var(--surface2);}
+.trouble-icon{font-size:20px;flex-shrink:0;}
+.trouble-title{flex:1;font-size:14px;font-weight:500;color:var(--text-primary);}
+.trouble-body{display:none;padding:0 18px 16px 50px;}
+.trouble-item.open .trouble-body{display:block;animation:fadeIn .18s ease;}
+.trouble-item.open .chevron{transform:rotate(90deg);}
+.fix-list{display:flex;flex-direction:column;gap:6px;}
+.fix-row{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--text-secondary);line-height:1.5;padding:6px 10px;background:var(--surface2);border-radius:var(--r-sm);}
+.fix-num{background:var(--accent);color:#fff;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;flex-shrink:0;margin-top:1px;}
+
+.checklist-wrap{display:flex;flex-direction:column;gap:20px;}
+.checklist-group{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-sm);}
+.checklist-group-hdr{padding:14px 18px;background:var(--surface2);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.checklist-group-title{font-size:14px;font-weight:600;color:var(--text-primary);}
+.checklist-group-prog{font-size:12px;color:var(--text-tertiary);}
+.checklist-items{padding:8px 0;}
+.check-item{display:flex;align-items:flex-start;gap:12px;padding:10px 18px;cursor:pointer;transition:background .15s;}
+.check-item:hover{background:var(--surface2);}
+.check-item.checked .check-label{text-decoration:line-through;color:var(--text-tertiary);}
+.check-box{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--border-strong);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;transition:all .15s;}
+.check-item.checked .check-box{background:var(--success);border-color:var(--success);color:#fff;}
+.check-label{font-size:13px;color:var(--text-primary);flex:1;line-height:1.45;}
+.check-sub{font-size:11px;color:var(--text-tertiary);display:block;margin-top:2px;}
+
+.empty-favs{text-align:center;padding:60px 20px;color:var(--text-tertiary);}
+.empty-favs-icon{font-size:40px;margin-bottom:12px;}
+
+.compare-section{margin-bottom:28px;}
+.compare-title{font-size:16px;font-weight:600;color:var(--text-primary);margin-bottom:12px;letter-spacing:-.3px;}
+.compare-table{width:100%;border-collapse:collapse;background:var(--surface);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-sm);border:1px solid var(--border);}
+.compare-table th{background:var(--surface2);padding:11px 14px;text-align:left;font-size:12px;font-weight:600;color:var(--text-secondary);border-bottom:1px solid var(--border);}
+.compare-table td{padding:11px 14px;font-size:13px;color:var(--text-secondary);border-bottom:1px solid var(--border);vertical-align:top;line-height:1.5;}
+.compare-table tr:last-child td{border-bottom:none;}
+.compare-table tr:hover td{background:var(--surface2);}
+.compare-table .col-name{font-weight:500;color:var(--text-primary);font-family:monospace;white-space:nowrap;}
+.rec-tag{display:inline-block;background:var(--success-light);color:var(--success-text);font-size:10px;font-weight:600;padding:1px 6px;border-radius:4px;margin-left:6px;}
+
+.footer{border-top:1px solid var(--border);padding:28px 20px;text-align:center;}
+.footer-inner{max-width:960px;margin:0 auto;}
+.footer p{font-size:12px;color:var(--text-tertiary);line-height:1.7;}
+.footer a{color:var(--accent);text-decoration:none;}
+.footer-links{display:flex;justify-content:center;gap:16px;margin-top:12px;flex-wrap:wrap;}
+.footer-links a{font-size:12px;color:var(--text-secondary);text-decoration:none;}
+.footer-links a:hover{color:var(--accent);}
+
+@media(max-width:600px){
+  .hero{padding:32px 16px 28px;}
+  .hero h1{font-size:28px;}
+  .hero p{font-size:15px;}
+  .main{padding:0 16px 60px;}
+  .stats{padding:0 16px;}
+  .when-grid{grid-template-columns:1fr;}
+  .presets-grid{grid-template-columns:1fr;}
+  .header-title{display:none;}
+  .header-version{display:none;}
+}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="header-brand">
+      <div class="header-logo">X2</div>
+      <span class="header-title">HC-X2 Field Guide</span>
+      <span class="header-version">v2.0</span>
+    </div>
+    <div class="header-actions">
+      <button class="lang-btn" onclick="toggleLang()" id="lang-btn">
+        <span class="flag" id="lang-flag">&#127468;&#127463;</span>
+        <span class="code" id="lang-code">EN</span>
+      </button>
+      <button class="theme-btn" onclick="cycleTheme()" id="theme-btn">Auto</button>
+    </div>
+  </div>
+</header>
+
+<nav class="nav">
+  <div class="nav-inner" id="nav-inner"></div>
+</nav>
+
+<section class="hero" id="hero-section">
+  <div class="hero-badge" id="hero-badge"></div>
+  <h1 id="hero-h1"></h1>
+  <p id="hero-p"></p>
+  <div class="search-wrap">
+    <span class="search-icon">&#128269;</span>
+    <input class="search-input" type="text" id="search" oninput="handleSearch(this.value)">
+  </div>
+  <div class="search-hint" id="search-hint"></div>
+</section>
+
+<div class="stats" id="stats-bar">
+  <div class="stat"><div class="stat-num">28</div><div class="stat-label" data-i="stat_functions"></div></div>
+  <div class="stat"><div class="stat-num">6</div><div class="stat-label" data-i="stat_presets"></div></div>
+  <div class="stat"><div class="stat-num">10</div><div class="stat-label" data-i="stat_trouble"></div></div>
+  <div class="stat"><div class="stat-num">4K</div><div class="stat-label">60p · 10bit</div></div>
+  <div class="stat"><div class="stat-num">20x</div><div class="stat-label" data-i="stat_zoom"></div></div>
+</div>
+
+<main class="main">
+  <div class="section active" id="section-home"></div>
+  <div class="section" id="section-presets">
+    <div class="section-hdr"><h2 data-i="nav_presets"></h2><p data-i="presets_desc"></p></div>
+    <div class="presets-grid" id="presets-grid"></div>
+  </div>
+  <div class="section" id="section-menu">
+    <div class="section-hdr"><h2 data-i="nav_menu"></h2><p data-i="menu_desc"></p></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;" id="menu-filters"></div>
+    <div class="items-list" id="menu-list"></div>
+  </div>
+  <div class="section" id="section-compare">
+    <div class="section-hdr"><h2 data-i="nav_compare"></h2><p data-i="compare_desc"></p></div>
+    <div id="compare-content"></div>
+  </div>
+  <div class="section" id="section-trouble">
+    <div class="section-hdr"><h2 data-i="nav_trouble"></h2><p data-i="trouble_desc"></p></div>
+    <div class="trouble-list" id="trouble-list"></div>
+  </div>
+  <div class="section" id="section-checklist">
+    <div class="section-hdr"><h2 data-i="nav_checklist"></h2><p data-i="checklist_desc"></p></div>
+    <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;">
+      <button class="btn-secondary" onclick="resetChecklist()" data-i="btn_reset"></button>
+      <button class="btn-secondary" onclick="checkAll()" data-i="btn_checkall"></button>
+    </div>
+    <div class="checklist-wrap" id="checklist-wrap"></div>
+  </div>
+  <div class="section" id="section-favs">
+    <div class="section-hdr"><h2 data-i="nav_favs"></h2><p data-i="favs_desc"></p></div>
+    <div class="items-list" id="favs-list"></div>
+  </div>
+  <div class="section" id="section-search">
+    <div class="section-hdr"><h2 id="search-result-title"></h2><p data-i="search_across"></p></div>
+    <div class="items-list" id="search-list"></div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <p id="footer-text"></p>
+    <div class="footer-links">
+      <a href="https://av.jpn.support.panasonic.com/support/video/oi/X2/index.html" target="_blank" data-i="footer_official"></a>
+      <a href="https://github.com/peterfromslovakia/hcx2-guide" target="_blank">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ─── TRANSLATIONS ────────────────────────────────────────────────
+const T = {
+  sk: {
+    nav_home:'Domov', nav_presets:'Presety', nav_menu:'Menu', nav_compare:'Porovnanie',
+    nav_trouble:'Troubleshooting', nav_checklist:'Checklist', nav_favs:'Obľúbené',
+    hero_badge:'Panasonic HC-X2 · 4K Pro Camcorder · v2.0',
+    hero_h1:'Všetky funkcie.<br><span>Zrozumiteľne.</span>',
+    hero_p:'Interaktívny sprievodca nastaveniami pre natáčanie architektúry, eventov a YouTube obsahu.',
+    search_placeholder:'Hľadaj funkciu... (alebo stlač /)',
+    search_hint:'Stlač / pre rýchle vyhľadávanie · Esc na vymazanie',
+    search_across:'Výsledky naprieč všetkými kategóriami',
+    search_result:'Výsledky pre',
+    search_fn1:'funkcia', search_fn2:'funkcie', search_fn5:'funkcií',
+    stat_functions:'funkcií', stat_presets:'presetov', stat_trouble:'troubleshoot', stat_zoom:'optický zoom',
+    presets_desc:'Klikni na preset pre kompletné odporúčané nastavenie. Tlačidlo Kopírovať skopíruje setup do schránky.',
+    menu_desc:'Klikni na funkciu pre detailné vysvetlenie, cestu v menu a tipy. Hviezdičkou pridáš do obľúbených.',
+    compare_desc:'Rýchle porovnanie kľúčových nastavení bez nutnosti googlenia.',
+    trouble_desc:'Niečo nefunguje? Klikni na problém a dostaneš riešenie krok za krokom.',
+    checklist_desc:'Skontroluj pred každým natáčaním. Stav sa ukladá v prehliadači.',
+    favs_desc:'Tvoje uložené funkcie. Hviezdičkou pri každej funkcii pridáš alebo odoberieš.',
+    favs_empty:'Zatiaľ žiadne obľúbené.<br>Klikni na &#9734; pri ľubovoľnej funkcii v Menu.',
+    btn_reset:'Resetovať všetko', btn_checkall:'Označiť všetko',
+    btn_copy:'Kopírovať', copied:'Setup skopírovaný do schránky!',
+    filter_all:'Všetko', filter_scene:'Obraz', filter_audio:'Audio',
+    filter_rec:'Nahrávanie', filter_output:'Výstup', filter_network:'Sieť', filter_others:'Ostatné',
+    when_yes:'Použi keď', when_no:'Nepoužívaj keď',
+    default_label:'Predvolené',
+    cat_scene:'Obraz', cat_audio:'Audio', cat_rec:'Nahrávanie',
+    cat_output:'Výstup', cat_network:'Sieť', cat_others:'Ostatné',
+    badge_must:'must-have', badge_important:'dôležité', badge_tip:'tip',
+    badge_protip:'pro tip', badge_safe:'safe default', badge_caution:'pozor!',
+    footer_official:'Oficiálny manuál Panasonic',
+    footer_text:'Panasonic HC-X2 Field Guide v2.0 · Komunitná dokumentácia, nie oficiálny manuál Panasonic. Ochranné známky Panasonic patria spoločnosti Panasonic Corporation.',
+    setup_title:'Prvý setup na statíve Sirui SQ75 — urob hneď',
+    setup_desc:'Pred prvým natáčaním nastav týchto 5 vecí. Ostatné môžeš riešiť postupne.',
+    mistakes_title:'Časté chyby začiatočníkov',
+    err1_title:'Zabudnutý OIS na statíve', err1_desc:'OIS = ON na statíve spôsobuje jemné trasenie. Vždy vypni pred statívovým natáčaním.',
+    err2_title:'FREQUENCY 59.94Hz (americké fps)', err2_desc:'Predvolená je US frekvencia. V Európe nastav 50Hz — inak nahrávaš 30/60fps namiesto 25/50fps.',
+    err3_title:'ATW pri statickom zábere', err3_desc:'ATW neustále upravuje farby. Počas záberu sa môžu farby zmeniť. Použi AWB alebo manuálnu WB hodnotu.',
+    err4_title:'Audio clipping (červená zóna na VU)', err4_desc:'Prehlasený zvuk sa nedá opraviť v postprodukcii. Sleduj VU meter, udržuj level okolo -12dB.',
+    home_presets:'Presety', home_presets_desc:'6 hotových setupov pre rôzne typy natáčania.',
+    home_menu:'Menu funkcie', home_menu_desc:'28 funkcií s vysvetlením, cestou v menu a tipmi.',
+    home_trouble:'Troubleshooting', home_trouble_desc:'Niečo nefunguje? Tu nájdeš rýchle riešenie.',
+    home_checklist:'Checklist', home_checklist_desc:'Checklist pred každým natáčaním. Nikdy nezabudneš.',
+    compare_gamma_title:'Gamma Mode: HLG vs HD vs V-Log',
+    compare_ois_title:'OIS: zapnutý vs vypnutý',
+    compare_fps_title:'Frame Rate: 25p vs 50p vs 100p',
+    compare_focus_title:'Focus: AF vs MF',
+    compare_wb_title:'White Balance',
+    th_mode:'Režim', th_dynrange:'Dynamický rozsah', th_post:'Postprodukcia', th_ideal:'Ideálne pre', th_rec:'Odporúčanie',
+    th_situation:'Situácia', th_ois:'OIS', th_reason:'Dôvod',
+    th_fps:'fps', th_shutter:'Uzávierka', th_use:'Použitie', th_size:'Veľkosť súboru',
+    th_focusmode:'Režim', th_when:'Kedy použiť', th_notwhen:'Kedy nevyhovuje',
+    th_wb:'WB', th_temp:'Teplota',
+    rec_tag_arch:'odporúčané', rec_tag_25p:'odporúčané', rec_tag_mf:'pre architektúru', rec_tag_out:'vonku',
+  },
+  en: {
+    nav_home:'Home', nav_presets:'Presets', nav_menu:'Menu', nav_compare:'Comparison',
+    nav_trouble:'Troubleshooting', nav_checklist:'Checklist', nav_favs:'Favourites',
+    hero_badge:'Panasonic HC-X2 · 4K Pro Camcorder · v2.0',
+    hero_h1:'All settings.<br><span>Finally clear.</span>',
+    hero_p:'Interactive settings guide for shooting architecture, events, and YouTube content.',
+    search_placeholder:'Search for a function... (or press /)',
+    search_hint:'Press / to search · Esc to clear',
+    search_across:'Results across all categories',
+    search_result:'Results for',
+    search_fn1:'function', search_fn2:'functions', search_fn5:'functions',
+    stat_functions:'functions', stat_presets:'presets', stat_trouble:'troubleshoot', stat_zoom:'optical zoom',
+    presets_desc:'Click a preset to see the full recommended setup. Use the Copy button to copy the setup to clipboard.',
+    menu_desc:'Click a function for a detailed explanation, menu path and tips. Star it to add to favourites.',
+    compare_desc:'Quick comparison of key settings so you do not need to google them.',
+    trouble_desc:'Something not working? Click the problem and get a step-by-step fix.',
+    checklist_desc:'Check before every shoot. State is saved in the browser.',
+    favs_desc:'Your saved functions. Use the star icon on any function to add or remove.',
+    favs_empty:'No favourites yet.<br>Click &#9734; on any function in the Menu section.',
+    btn_reset:'Reset all', btn_checkall:'Check all',
+    btn_copy:'Copy', copied:'Setup copied to clipboard!',
+    filter_all:'All', filter_scene:'Image', filter_audio:'Audio',
+    filter_rec:'Recording', filter_output:'Output', filter_network:'Network', filter_others:'Other',
+    when_yes:'Use when', when_no:'Do not use when',
+    default_label:'Default',
+    cat_scene:'Image', cat_audio:'Audio', cat_rec:'Recording',
+    cat_output:'Output', cat_network:'Network', cat_others:'Other',
+    badge_must:'must-have', badge_important:'important', badge_tip:'tip',
+    badge_protip:'pro tip', badge_safe:'safe default', badge_caution:'caution!',
+    footer_official:'Official Panasonic Manual',
+    footer_text:'Panasonic HC-X2 Field Guide v2.0 · Community documentation, not an official Panasonic manual. Panasonic and HC-X2 are trademarks of Panasonic Corporation.',
+    setup_title:'First setup on Sirui SQ75 tripod — do it now',
+    setup_desc:'Set these 5 things before your first shoot. You can handle the rest gradually.',
+    mistakes_title:'Common beginner mistakes',
+    err1_title:'Forgot to turn off OIS on tripod', err1_desc:'OIS = ON on a tripod causes subtle vibration. Always turn it off before tripod shooting.',
+    err2_title:'FREQUENCY set to 59.94Hz (US fps)', err2_desc:'The default is the US frequency. In Europe set 50Hz — otherwise you are recording 30/60fps instead of 25/50fps.',
+    err3_title:'ATW on a static shot', err3_desc:'ATW constantly adjusts colors. Colors may shift during recording. Use AWB or a manual WB value instead.',
+    err4_title:'Audio clipping (red zone on VU meter)', err4_desc:'Clipped audio cannot be fixed in post. Watch the VU meter and keep levels around -12dB.',
+    home_presets:'Presets', home_presets_desc:'6 ready-made setups for different shooting scenarios.',
+    home_menu:'Menu functions', home_menu_desc:'28 functions with explanations, menu paths and tips.',
+    home_trouble:'Troubleshooting', home_trouble_desc:'Something not working? Find a quick fix here.',
+    home_checklist:'Checklist', home_checklist_desc:'Pre-shoot checklist so you never forget anything.',
+    compare_gamma_title:'Gamma Mode: HLG vs HD vs V-Log',
+    compare_ois_title:'OIS: on vs off',
+    compare_fps_title:'Frame Rate: 25p vs 50p vs 100p',
+    compare_focus_title:'Focus: AF vs MF',
+    compare_wb_title:'White Balance',
+    th_mode:'Mode', th_dynrange:'Dynamic range', th_post:'Post-production', th_ideal:'Ideal for', th_rec:'Recommendation',
+    th_situation:'Situation', th_ois:'OIS', th_reason:'Reason',
+    th_fps:'fps', th_shutter:'Shutter', th_use:'Use case', th_size:'File size',
+    th_focusmode:'Mode', th_when:'When to use', th_notwhen:'When it falls short',
+    th_wb:'WB', th_temp:'Temperature',
+    rec_tag_arch:'recommended', rec_tag_25p:'recommended', rec_tag_mf:'for architecture', rec_tag_out:'outdoors',
+  }
+};
+
+// ─── MENU DATA ───────────────────────────────────────────────────
+const menuItems = [
+  { id:'gamma', cat:'scene', badge:'b-must',
+    sk:{ name:'[GAMMA MODE SEL]', path:'MENU > SCENE FILE > GAMMA MODE SEL', badgeLabel:'must-have',
+      desc:'Určuje tónovú krivku — ako kamera mapuje svetlo na obraz. <b>HD</b> = štandard pre YouTube (9 stopov). <b>HLG</b> = HDR zábery (12 stopov). <b>V-Log</b> = maximálny rozsah pre color grading (13 stopov).',
+      yes:'Architektúra, exteriér, scény s veľkým kontrastom', no:'Priamy upload bez úprav — použi HD',
+      tip:'Pre architektúru odporúčam HLG — zachováš detaily bez nutnosti gradu.', def:'HD' },
+    en:{ name:'[GAMMA MODE SEL]', path:'MENU > SCENE FILE > GAMMA MODE SEL', badgeLabel:'must-have',
+      desc:'Defines the tone curve — how the camera maps light to the image. <b>HD</b> = standard for YouTube (9 stops). <b>HLG</b> = HDR footage (12 stops). <b>V-Log</b> = maximum range for color grading (13 stops).',
+      yes:'Architecture, exteriors, high-contrast scenes', no:'Direct upload without grading — use HD',
+      tip:'For architecture I recommend HLG — you preserve detail in highlights and shadows without grading.', def:'HD' } },
+  { id:'wb', cat:'scene', badge:'b-important',
+    sk:{ name:'[WHITE BALANCE]', path:'MENU > SCENE FILE > WHITE BALANCE', badgeLabel:'dôležité',
+      desc:'Nastavuje farebný tón. <b>ATW</b> = sledovacia (neustále sa mení). <b>AWB</b> = jednorázová auto. <b>3200K</b> = žiarovka. <b>5600K</b> = denné svetlo. <b>VAR</b> = manuálne 2000–15000K.',
+      yes:'Vonku: 5600K. Interiér: 3200K. Mix svetiel: VAR.', no:'ATW pri statických záberoch — mení farby počas nahrávania',
+      tip:'Pre architektúru vonku: 5600K alebo AWB a zamknúť. V interiéri s mixom svetiel: VAR manuálne.', def:'ATW' },
+    en:{ name:'[WHITE BALANCE]', path:'MENU > SCENE FILE > WHITE BALANCE', badgeLabel:'important',
+      desc:'Sets the color temperature. <b>ATW</b> = tracking (changes continuously). <b>AWB</b> = one-shot auto. <b>3200K</b> = tungsten. <b>5600K</b> = daylight. <b>VAR</b> = manual 2000–15000K.',
+      yes:'Outdoors: 5600K. Interior: 3200K. Mixed light: VAR.', no:'ATW on static shots — colors shift during recording',
+      tip:'For architecture outdoors: 5600K or AWB then lock it. Mixed indoor lighting: set VAR manually.', def:'ATW' } },
+  { id:'shutter', cat:'scene', badge:'b-must',
+    sk:{ name:'[SHUTTER]', path:'MENU > SCENE FILE > SHUTTER', badgeLabel:'must-have',
+      desc:'Čas expozície každého snímku. <b>Pravidlo 180°</b>: uzávierka = dvojnásobok fps. 25fps → 1/50s, 50fps → 1/100s.',
+      yes:'1/50s pri 25fps — zlaté pravidlo pre filmový look', no:'Kratší ako 1/400s — obraz pôsobí príliš "video"',
+      tip:'Zlaté pravidlo: 1/50s pri 25fps. Pre architektúru bez pohybu môžeš ísť na 1/100s — ostrejší obraz.', def:'AUTO' },
+    en:{ name:'[SHUTTER]', path:'MENU > SCENE FILE > SHUTTER', badgeLabel:'must-have',
+      desc:'Exposure time per frame. <b>180-degree rule</b>: shutter = twice the frame rate. 25fps → 1/50s, 50fps → 1/100s.',
+      yes:'1/50s at 25fps — the golden rule for a cinematic look', no:'Faster than 1/400s — image looks too "video-like"',
+      tip:'Golden rule: 1/50s at 25fps. For static architecture you can go to 1/100s for a sharper image.', def:'AUTO' } },
+  { id:'iris', cat:'scene', badge:'b-tip',
+    sk:{ name:'[IRIS / CLONA]', path:'MENU > SCENE FILE > IRIS', badgeLabel:'tip',
+      desc:'Clona — ovláda množstvo svetla a hĺbku ostrosti. f1.8 = viac svetla, plytšia hĺbka. f8 = menej svetla, väčšia ostrosť do hĺbky.',
+      yes:'Architektúra: f5.6–f8 pre maximálnu ostrosť celej scény', no:'f1.8 na architektúru — plytká hĺbka ostrosti nevyhovuje',
+      tip:'Pre architektúru: f5.6 až f8. Kombinuj s MF na hyperfocal vzdialenosť.', def:'AUTO' },
+    en:{ name:'[IRIS / APERTURE]', path:'MENU > SCENE FILE > IRIS', badgeLabel:'tip',
+      desc:'Aperture — controls light and depth of field. f1.8 = more light, shallow depth. f8 = less light, sharp across the scene.',
+      yes:'Architecture: f5.6–f8 for maximum sharpness throughout', no:'f1.8 for architecture — shallow depth of field does not work',
+      tip:'For architecture: f5.6 to f8. Combine with MF at hyperfocal distance.', def:'AUTO' } },
+  { id:'gain', cat:'scene', badge:'b-tip',
+    sk:{ name:'[GAIN / ISO]', path:'MENU > SCENE FILE > GAIN', badgeLabel:'tip',
+      desc:'Zosilnenie snímača. Vyššie ISO = jasnejší obraz, ale viac šumu. 0dB = ISO 400. AGC = automatické.',
+      yes:'Denné svetlo: 0dB. Súmrak: max 12dB.', no:'Nad 18dB — viditeľný šum',
+      tip:'Drž sa pod 18dB pre čistý obraz. Na dennom svetle vždy 0dB.', def:'AGC' },
+    en:{ name:'[GAIN / ISO]', path:'MENU > SCENE FILE > GAIN', badgeLabel:'tip',
+      desc:'Sensor amplification. Higher ISO = brighter image but more noise. 0dB = ISO 400. AGC = automatic.',
+      yes:'Daylight: 0dB. Dusk: max 12dB.', no:'Above 18dB — visible noise',
+      tip:'Stay below 18dB for a clean image. Always 0dB in daylight.', def:'AGC' } },
+  { id:'ois', cat:'scene', badge:'b-must',
+    sk:{ name:'[OIS] Stabilizácia', path:'MENU > CAMERA FUNCTION > O.I.S.', badgeLabel:'must-have',
+      desc:'Optická stabilizácia. <b>MODE 1</b> = vždy aktívna. <b>MODE 2</b> = len pri nahrávaní. <b>OFF</b> = vypnuté. Na statíve VŽDY vypni.',
+      yes:'Handheld, chôdza: MODE 1. Mierna stabilizácia: MODE 2.', no:'Statív, gimbal — OIS spôsobuje mikrotrasenie',
+      tip:'Na statíve Sirui SQ75: OIS = OFF povinne. Handheld: MODE 1. Hybridná OIS+ je 5-osová.', def:'MODE 1' },
+    en:{ name:'[OIS] Stabilisation', path:'MENU > CAMERA FUNCTION > O.I.S.', badgeLabel:'must-have',
+      desc:'Optical Image Stabilisation. <b>MODE 1</b> = always active. <b>MODE 2</b> = active only during recording. <b>OFF</b> = disabled. ALWAYS turn off on a tripod.',
+      yes:'Handheld, walking: MODE 1. Light stabilisation: MODE 2.', no:'Tripod, gimbal — OIS causes micro-vibration',
+      tip:'On the Sirui SQ75 tripod: OIS = OFF, mandatory. Handheld: MODE 1. Hybrid OIS+ is 5-axis.', def:'MODE 1' } },
+  { id:'focus', cat:'scene', badge:'b-tip',
+    sk:{ name:'[FOCUS MODE]', path:'MENU > CAMERA FUNCTION > FOCUS MODE', badgeLabel:'tip',
+      desc:'<b>AF</b> = plne automatické. <b>AF+MF</b> = AF základ + manuálne doladenie. <b>MF</b> = manuálne. <b>FACE DETECT</b> = priorita tvárí.',
+      yes:'Architektúra statív: MF + hyperfocal. Interview: AF + FACE DETECT.', no:'MF pri rýchlych akciách',
+      tip:'Pre architektúru: MF + hyperfocal vzdialenosť = všetko ostré. Zapni Peaking pre kontrolu.', def:'AF' },
+    en:{ name:'[FOCUS MODE]', path:'MENU > CAMERA FUNCTION > FOCUS MODE', badgeLabel:'tip',
+      desc:'<b>AF</b> = fully automatic. <b>AF+MF</b> = AF base with manual fine-tuning. <b>MF</b> = manual. <b>FACE DETECT</b> = face priority.',
+      yes:'Architecture on tripod: MF + hyperfocal. Interview: AF + FACE DETECT.', no:'MF during fast action',
+      tip:'For architecture: MF + hyperfocal distance = everything sharp. Enable Peaking to verify focus.', def:'AF' } },
+  { id:'nd', cat:'scene', badge:'b-must',
+    sk:{ name:'[ND FILTER]', path:'Fyzický prepínač na tele + MENU > CAMERA FUNCTION > ND', badgeLabel:'must-have',
+      desc:'Vstavaný neutrálny filter. 3 stupne: <b>1/4</b> (2 stopy), <b>1/16</b> (4 stopy), <b>1/64</b> (6 stopov). Fyzický prepínač na ľavom boku.',
+      yes:'Vonku na slnku: vždy pri 1/50s a f5.6', no:'V tme, interiéri s nízkym svetlom',
+      tip:'Začni s ND 1/4, ak nestačí → 1/16. AUTO ND reaguje trochu pomaly.', def:'AUTO' },
+    en:{ name:'[ND FILTER]', path:'Physical switch on camera body + MENU > CAMERA FUNCTION > ND', badgeLabel:'must-have',
+      desc:'Built-in neutral density filter. 3 steps: <b>1/4</b> (2 stops), <b>1/16</b> (4 stops), <b>1/64</b> (6 stops). Physical switch on the left side.',
+      yes:'Outdoors in sunlight: always when using 1/50s and f5.6', no:'In low light or indoor environments',
+      tip:'Start with ND 1/4, if still overexposed go to 1/16. AUTO ND reacts a bit slowly.', def:'AUTO' } },
+  { id:'peaking', cat:'scene', badge:'b-protip',
+    sk:{ name:'[PEAKING / FOCUS ASSIST]', path:'MENU > OUTPUT > PEAKING', badgeLabel:'pro tip',
+      desc:'Zvýrazní hrany ostrých oblastí farebným obrysom na LCD (červená, zelená, biela). Pomocník pri manuálnom zaostrovaní. Nezaznamenáva sa do videa.',
+      yes:'Manuálny fokus na statíve', no:'Pri AF — zbytočné',
+      tip:'Zapni pri MF na statíve. Červená farba je najviditeľnejšia. Kombinuj s Waveform Monitor.', def:'OFF' },
+    en:{ name:'[PEAKING / FOCUS ASSIST]', path:'MENU > OUTPUT > PEAKING', badgeLabel:'pro tip',
+      desc:'Highlights edges of sharp areas with a colored outline on the LCD (red, green, white). Helps with manual focus. Not recorded to video.',
+      yes:'Manual focus on a tripod', no:'With AF — not needed',
+      tip:'Enable when using MF on tripod. Red is the most visible color. Combine with Waveform Monitor.', def:'OFF' } },
+  { id:'audio-in', cat:'audio', badge:'b-must',
+    sk:{ name:'[INPUT1/INPUT2 SELECT]', path:'Fyzický prepínač INPUT SELECT na rukoväti', badgeLabel:'must-have',
+      desc:'Výber zdroja XLR vstupov. <b>MIC</b> = nízka úroveň. <b>LINE</b> = vysoká úroveň. <b>+48V</b> = phantom napájanie pre kondenzátorové mikrofóny.',
+      yes:'Kondenzátorový mic: +48V. Dynamic mic: MIC. Mixer: LINE.', no:'+48V na dynamic mic — zbytočné ale nepoškodí',
+      tip:'Rode NTG, Sennheiser MKH: +48V phantom. Shure SM58: MIC bez phantomu.', def:'MIC' },
+    en:{ name:'[INPUT1/INPUT2 SELECT]', path:'Physical INPUT SELECT switch on the handle', badgeLabel:'must-have',
+      desc:'Source selection for XLR inputs. <b>MIC</b> = low level. <b>LINE</b> = high level. <b>+48V</b> = phantom power for condenser microphones.',
+      yes:'Condenser mic: +48V. Dynamic mic: MIC. Mixer: LINE.', no:'+48V on a dynamic mic — unnecessary but harmless',
+      tip:'Rode NTG, Sennheiser MKH: +48V phantom. Shure SM58: MIC without phantom.', def:'MIC' } },
+  { id:'audio-lvl', cat:'audio', badge:'b-must',
+    sk:{ name:'[INPUT LEVEL]', path:'MENU > AUDIO > INPUT1/2 LEVEL', badgeLabel:'must-have',
+      desc:'Manuálna citlivosť XLR vstupu. Optimál: -12dB pri reči, peaky max -6dB.',
+      yes:'Vždy pre profesionálny zvuk', no:'AUTO pri nepredvídateľných situáciách',
+      tip:'Nastav level tak, aby reč bola pri -12dB. Nikdy nedovol červenú zónu — clipping sa nedá opraviť.', def:'AUTO' },
+    en:{ name:'[INPUT LEVEL]', path:'MENU > AUDIO > INPUT1/2 LEVEL', badgeLabel:'must-have',
+      desc:'Manual XLR input sensitivity. Ideal: -12dB for speech, peaks max -6dB.',
+      yes:'Always for professional audio', no:'AUTO in unpredictable situations',
+      tip:'Set level so that speech peaks around -12dB. Never allow the red zone — clipping cannot be fixed in post.', def:'AUTO' } },
+  { id:'windcut', cat:'audio', badge:'b-tip',
+    sk:{ name:'[WIND NOISE CUT]', path:'MENU > AUDIO > WIND NOISE CUT', badgeLabel:'tip',
+      desc:'Filtrovanie vetra na vstavanom mikrofóne kamery. Znižuje hukot vetra ale oklieštuje basy.',
+      yes:'Exteriér s vetrom', no:'Interiér, externý mic s deadcatom',
+      tip:'Zapni pri natáčaní vonku. S externým mikrofónom a deadcatom môžeš nechať vypnutý.', def:'OFF' },
+    en:{ name:'[WIND NOISE CUT]', path:'MENU > AUDIO > WIND NOISE CUT', badgeLabel:'tip',
+      desc:'Filters wind noise on the built-in microphone. Reduces wind rumble but cuts some bass.',
+      yes:'Outdoors in wind', no:'Indoors, external mic with a deadcat windshield',
+      tip:'Enable when shooting outdoors in wind. With a proper deadcat on an external mic you can leave it off.', def:'OFF' } },
+  { id:'lowcut', cat:'audio', badge:'b-tip',
+    sk:{ name:'[MIC LOWCUT]', path:'MENU > AUDIO > MIC LOWCUT', badgeLabel:'tip',
+      desc:'High-pass filter na vstavanom mikrofóne. Orezáva frekvencie pod ~100Hz — hukot klimatizácie, kroky, vibrácie.',
+      yes:'Na statíve vždy — eliminuje vibrácie zo zeme', no:'Nahrávanie hudby kde sú basy dôležité',
+      tip:'Odporúčam zapnúť vždy pri statíve. Eliminuje vibrácie prenesené cez nohy statívu.', def:'OFF' },
+    en:{ name:'[MIC LOWCUT]', path:'MENU > AUDIO > MIC LOWCUT', badgeLabel:'tip',
+      desc:'High-pass filter on the built-in microphone. Cuts frequencies below ~100Hz — AC hum, footsteps, vibration.',
+      yes:'Always on a tripod — eliminates ground vibration', no:'Music recording where bass is important',
+      tip:'Recommended always on a tripod. Eliminates vibration transmitted through the tripod legs.', def:'OFF' } },
+  { id:'freq', cat:'rec', badge:'b-must',
+    sk:{ name:'[FREQUENCY]', path:'MENU > SYSTEM > FREQUENCY', badgeLabel:'must-have',
+      desc:'Základná frekvencia systému. <b>59.94Hz</b> = USA (30/60fps). <b>50.00Hz</b> = Európa (25/50/100fps). POZOR: zmena vymaže SD kartu!',
+      yes:'Slovensko/Európa: 50.00Hz povinne', no:'59.94Hz v Európe — nesprávne fps',
+      tip:'Nastav 50.00Hz pri prvom zapnutí. Zmena vymaže obsah karty — záloha napred!', def:'59.94Hz' },
+    en:{ name:'[FREQUENCY]', path:'MENU > SYSTEM > FREQUENCY', badgeLabel:'must-have',
+      desc:'System base frequency. <b>59.94Hz</b> = USA (30/60fps). <b>50.00Hz</b> = Europe (25/50/100fps). WARNING: changing this will erase the SD card!',
+      yes:'Europe: 50.00Hz, mandatory', no:'59.94Hz in Europe — wrong frame rates',
+      tip:'Set 50.00Hz on first power-on. Changing this erases the card — back up first!', def:'59.94Hz' } },
+  { id:'recformat', cat:'rec', badge:'b-must',
+    sk:{ name:'[REC FORMAT]', path:'MENU > SYSTEM > FREQUENCY/REC FORMAT', badgeLabel:'must-have',
+      desc:'Rozlíšenie, fps a codec. <b>MOV 4K UHD 25p 4:2:2 10bit</b> = najvyššia kvalita. MP4 = menší súbor, kompatibilnejší.',
+      yes:'YouTube: MOV 4K 25p. Slow-mo: 50p a spomaliť v edite.', no:'AVCHD — starý formát, horšia kompatibilita',
+      tip:'Pre YouTube: MOV 4K UHD 25p (4:2:2 10bit). Pre slow-motion efekt: 50fps a spomaliť na 50% v editácii.', def:'MP4 4K 30p' },
+    en:{ name:'[REC FORMAT]', path:'MENU > SYSTEM > FREQUENCY/REC FORMAT', badgeLabel:'must-have',
+      desc:'Resolution, fps and codec. <b>MOV 4K UHD 25p 4:2:2 10bit</b> = highest quality. MP4 = smaller file, better compatibility.',
+      yes:'YouTube: MOV 4K 25p. Slow-mo: 50p, slow down in edit.', no:'AVCHD — legacy format, poor compatibility',
+      tip:'For YouTube: MOV 4K UHD 25p (4:2:2 10bit). For slow motion: 50fps, slow to 50% in editing.', def:'MP4 4K 30p' } },
+  { id:'simul', cat:'rec', badge:'b-protip',
+    sk:{ name:'[SIMUL REC]', path:'MENU > RECORD SETUP > SIMUL REC', badgeLabel:'pro tip',
+      desc:'Simultánne nahrávanie na oba sloty. Slot 1 = hlavný, Slot 2 = záloha v reálnom čase.',
+      yes:'Platené zákazky, svadby, eventy kde sa záber nedá opakovať', no:'Bežné YouTube — plytváš miestom',
+      tip:'Zapni pri platených zákazkách. Pred každou zákazkou skontroluj oba sloty.', def:'OFF' },
+    en:{ name:'[SIMUL REC]', path:'MENU > RECORD SETUP > SIMUL REC', badgeLabel:'pro tip',
+      desc:'Simultaneous recording to both slots. Slot 1 = primary, Slot 2 = real-time backup.',
+      yes:'Paid jobs, weddings, events where a shot cannot be repeated', no:'Casual YouTube — wastes space on both cards',
+      tip:'Enable for paid shoots. Always check both slots before a job.', def:'OFF' } },
+  { id:'prerec', cat:'rec', badge:'b-tip',
+    sk:{ name:'[PRE REC]', path:'MENU > RECORD SETUP > PRE REC', badgeLabel:'tip',
+      desc:'Kamera buffuje posledné 3 sekundy. Záber sa uloží aj 3 sekundy pred stlačením REC.',
+      yes:'Eventy, šport, spontánne akcie', no:'Statické zábery na statíve',
+      tip:'Skvelé pre eventy kde sa veci dejú nečakane. Pre statiku na statíve vypni.', def:'OFF' },
+    en:{ name:'[PRE REC]', path:'MENU > RECORD SETUP > PRE REC', badgeLabel:'tip',
+      desc:'Camera buffers the last 3 seconds. Recording includes 3 seconds before pressing REC.',
+      yes:'Events, sports, spontaneous action', no:'Static tripod shots',
+      tip:'Great for events where things happen unexpectedly. Turn off for static tripod work.', def:'OFF' } },
+  { id:'vfr', cat:'rec', badge:'b-protip',
+    sk:{ name:'[VFR] Variable Frame Rate', path:'MENU > RECORD SETUP > VFR', badgeLabel:'pro tip',
+      desc:'Nahrávanie s variabilným fps. <b>2fps</b> = timelapse (12.5× rýchlejší pri 25fps timeline). <b>60fps</b> = slow-mo. Zvuk sa nenahrává.',
+      yes:'Timelapse prechodu svetla: 2fps. Slow-mo pohybu: 50–100fps.', no:'Scény kde potrebuješ zvuk',
+      tip:'Pre timelapse architektúry: VFR 2fps = efektný YouTube záber bez externého zariadenia.', def:'OFF' },
+    en:{ name:'[VFR] Variable Frame Rate', path:'MENU > RECORD SETUP > VFR', badgeLabel:'pro tip',
+      desc:'Variable frame rate recording. <b>2fps</b> = timelapse (12.5x speed at 25fps timeline). <b>60fps</b> = slow-motion. Audio is not recorded.',
+      yes:'Light transition timelapse: 2fps. Motion slow-mo: 50–100fps.', no:'Scenes where you need audio',
+      tip:'For architectural timelapse: VFR 2fps = a great YouTube shot without a dedicated timelapse device.', def:'OFF' } },
+  { id:'zebra', cat:'output', badge:'b-tip',
+    sk:{ name:'[ZEBRA]', path:'MENU > OUTPUT > ZEBRA', badgeLabel:'tip',
+      desc:'Šikmé čiary na preexponovaných častiach. <b>ZEBRA1</b> = nastaviteľný prah. <b>ZEBRA2</b> = oblasti nad 100% (strata detailov).',
+      yes:'Vždy pri manuálnej expozícii vonku', no:'Pri automatickej expozícii',
+      tip:'Nastav ZEBRA2 na 100% — okamžite vidíš kde strácaš detaily. Pre tvár: ZEBRA1 na 70–75%.', def:'OFF' },
+    en:{ name:'[ZEBRA]', path:'MENU > OUTPUT > ZEBRA', badgeLabel:'tip',
+      desc:'Diagonal lines on overexposed areas. <b>ZEBRA1</b> = adjustable threshold. <b>ZEBRA2</b> = areas above 100% (loss of detail).',
+      yes:'Always when using manual exposure outdoors', no:'With automatic exposure',
+      tip:'Set ZEBRA2 to 100% — instantly see where you lose highlight detail. For skin tones: ZEBRA1 at 70–75%.', def:'OFF' } },
+  { id:'wfm', cat:'output', badge:'b-protip',
+    sk:{ name:'[WAVEFORM MONITOR]', path:'MENU > OUTPUT > WAVEFORM MONITOR', badgeLabel:'pro tip',
+      desc:'Grafické zobrazenie jasu celého záberu. Spodok = čierna (0%), vrch = biela (100%). Presnejší ako LCD na slnku.',
+      yes:'Vonku, backlight scény, HLG/V-Log grading', no:'Začiatočníci — kým sa naučíš čítať',
+      tip:'LCD klame na slnku. Waveform klame oveľa menej. Naučiť sa ho čítať je výrazný upgrade.', def:'OFF' },
+    en:{ name:'[WAVEFORM MONITOR]', path:'MENU > OUTPUT > WAVEFORM MONITOR', badgeLabel:'pro tip',
+      desc:'Graph showing the luminance of the entire frame. Bottom = black (0%), top = white (100%). More accurate than the LCD in sunlight.',
+      yes:'Outdoors, backlit scenes, HLG/V-Log grading', no:'Beginners — until you learn to read it',
+      tip:'The LCD lies in sunlight. The waveform lies far less. Learning to read it is a significant upgrade.', def:'OFF' } },
+  { id:'hdmi', cat:'output', badge:'b-tip',
+    sk:{ name:'[HDMI OUT]', path:'MENU > OUTPUT > HDMI OUT', badgeLabel:'tip',
+      desc:'Výstup na externý monitor alebo rekordér. Pri 4K 30p dokáže posielať 4K 10bit cez HDMI. LCD a HDMI môžu bežať súčasne.',
+      yes:'Externý monitor na statíve, externý rekordér', no:'Základné natáčanie — zbytočná káblovka',
+      tip:'Ak plánuješ externý monitor, nastav HDMI na rovnaký formát ako nahrávanie.', def:'AUTO' },
+    en:{ name:'[HDMI OUT]', path:'MENU > OUTPUT > HDMI OUT', badgeLabel:'tip',
+      desc:'Output to an external monitor or recorder. At 4K 30p it can output 4K 10bit over HDMI. LCD and HDMI can run simultaneously.',
+      yes:'External monitor on tripod, external recorder', no:'Basic shooting — unnecessary cabling',
+      tip:'If using an external monitor, set HDMI to the same format as your recording format.', def:'AUTO' } },
+  { id:'sdi', cat:'output', badge:'b-protip',
+    sk:{ name:'[SDI OUT]', path:'MENU > OUTPUT > SDI OUT', badgeLabel:'pro tip',
+      desc:'Profesionálny 3G-SDI výstup pre broadcast monitory a video switche. Odolnejší konektor ako HDMI.',
+      yes:'Multicam eventy, video switch (Blackmagic ATEM)', no:'YouTube, základné natáčanie',
+      tip:'Pre YouTube zbytočné. Hodí sa pri multicam eventoch s video switchom.', def:'OFF' },
+    en:{ name:'[SDI OUT]', path:'MENU > OUTPUT > SDI OUT', badgeLabel:'pro tip',
+      desc:'Professional 3G-SDI output for broadcast monitors and video switchers. More robust connector than HDMI.',
+      yes:'Multi-camera events, video switcher (Blackmagic ATEM)', no:'YouTube, basic shooting',
+      tip:'Not needed for YouTube. Useful in multi-camera setups with a video switcher.', def:'OFF' } },
+  { id:'streaming', cat:'network', badge:'b-protip',
+    sk:{ name:'[STREAMING]', path:'MENU > NETWORK > STREAMING', badgeLabel:'pro tip',
+      desc:'Živý prenos priamo z kamery bez počítača. Protokoly: <b>RTMP</b> (YouTube Live, Facebook), <b>RTSP</b>, <b>SRT</b>.',
+      yes:'YouTube Live, Facebook Live priamo z kamery', no:'Bežné natáčanie',
+      tip:'Pre YouTube Live: RTMP + stream key zo YouTube Studio. Ethernet je stabilnejší ako WiFi.', def:'OFF' },
+    en:{ name:'[STREAMING]', path:'MENU > NETWORK > STREAMING', badgeLabel:'pro tip',
+      desc:'Live streaming directly from the camera, no computer needed. Protocols: <b>RTMP</b> (YouTube Live, Facebook), <b>RTSP</b>, <b>SRT</b>.',
+      yes:'YouTube Live, Facebook Live directly from the camera', no:'Regular recording',
+      tip:'For YouTube Live: RTMP + stream key from YouTube Studio. Ethernet is more stable than WiFi.', def:'OFF' } },
+  { id:'wlan', cat:'network', badge:'b-tip',
+    sk:{ name:'[WLAN / WiFi]', path:'MENU > NETWORK > WLAN', badgeLabel:'tip',
+      desc:'Vstavaná WiFi pre vzdialené ovládanie cez aplikáciu <b>HC-ROP</b> (iOS/Android zadarmo). Podporuje až 8 kamier súčasne.',
+      yes:'Ovládanie kamery bez dotyku statívu — žiadne trasenie', no:'Bežné natáčanie kde si pri kamere',
+      tip:'HC-ROP je zadarmo. Ovládaj kameru z diaľky bez dotyku statívu.', def:'OFF' },
+    en:{ name:'[WLAN / WiFi]', path:'MENU > NETWORK > WLAN', badgeLabel:'tip',
+      desc:'Built-in WiFi for remote control via the <b>HC-ROP</b> app (iOS/Android, free). Supports up to 8 cameras simultaneously.',
+      yes:'Controlling the camera without touching the tripod — no vibration', no:'Regular shooting when you are at the camera',
+      tip:'HC-ROP is free. Control the camera remotely without touching the tripod.', def:'OFF' } },
+  { id:'lan', cat:'network', badge:'b-protip',
+    sk:{ name:'[LAN / Ethernet]', path:'MENU > NETWORK > LAN', badgeLabel:'pro tip',
+      desc:'Drôtové ethernet cez USB-LAN adaptér. Statická IP, DHCP, IPv6. Stabilnejšie ako WiFi pre streaming.',
+      yes:'Livestreaming, multicam produkcie', no:'Terénne natáčanie bez siete',
+      tip:'Kamera podporuje statickú IP, DHCP, IPv6. Drôtový streaming je oveľa stabilnejší.', def:'OFF' },
+    en:{ name:'[LAN / Ethernet]', path:'MENU > NETWORK > LAN', badgeLabel:'pro tip',
+      desc:'Wired ethernet via USB-LAN adapter. Static IP, DHCP, IPv6. More stable than WiFi for streaming.',
+      yes:'Livestreaming, multi-camera productions', no:'Field shooting without a network',
+      tip:'Camera supports static IP, DHCP, IPv6. Wired streaming is significantly more stable.', def:'OFF' } },
+  { id:'setupfile', cat:'others', badge:'b-protip',
+    sk:{ name:'[SETUP FILE]', path:'MENU > OTHERS > FILE > SETUP FILE', badgeLabel:'pro tip',
+      desc:'Uloženie alebo načítanie všetkých nastavení na SD kartu. Môžeš mať viacero profilov: architektúra, event, interview.',
+      yes:'Vždy keď máš viac typov natáčania', no:'Ak natáčaš vždy rovnakým štýlom',
+      tip:'Keď si nastavíš kameru ideálne pre architektúru, ulož profil. Načítaš jedným klikom.', def:'—' },
+    en:{ name:'[SETUP FILE]', path:'MENU > OTHERS > FILE > SETUP FILE', badgeLabel:'pro tip',
+      desc:'Save or load all menu settings to an SD card. You can have multiple profiles: architecture, events, interview.',
+      yes:'Whenever you shoot different types of content', no:'If you always shoot the same way',
+      tip:'Once you dial in your architecture settings, save a profile. Load it with one tap next time.', def:'—' } },
+  { id:'format', cat:'others', badge:'b-caution',
+    sk:{ name:'[FORMAT MEDIA]', path:'MENU > OTHERS > FORMAT MEDIA', badgeLabel:'pozor!',
+      desc:'Formátovanie SD karty v kamere. Vymaže VŠETKY dáta. Vždy formátuj v kamere, nie v PC.',
+      yes:'Nová karta, pred každou dôležitou zákazkou', no:'Bez zálohy záberov',
+      tip:'Vždy formátuj v kamere, nie v PC. Pred formátovaním 100% over zálohu.', def:'—' },
+    en:{ name:'[FORMAT MEDIA]', path:'MENU > OTHERS > FORMAT MEDIA', badgeLabel:'caution!',
+      desc:'Format the SD card in the camera. Erases ALL data. Always format in the camera, not on a PC.',
+      yes:'New card, before every important job', no:'Without a backup of your footage',
+      tip:'Always format in the camera, not on a PC. Before formatting, verify your backup 100%.', def:'—' } },
+  { id:'usb', cat:'others', badge:'b-tip',
+    sk:{ name:'[USB SELECT]', path:'MENU > OTHERS > USB SELECT', badgeLabel:'tip',
+      desc:'Prepína USB port: <b>USB DEVICE</b> = prenos do PC. <b>POWER</b> = nabíjanie. <b>USB HOST</b> = LAN adaptér.',
+      yes:'Prenos do PC: USB DEVICE. Ethernet: USB HOST.', no:'Obe funkcie naraz — treba prepnúť',
+      tip:'Prenos do PC: USB DEVICE. Ethernet streaming: USB HOST + LAN adaptér.', def:'USB DEVICE' },
+    en:{ name:'[USB SELECT]', path:'MENU > OTHERS > USB SELECT', badgeLabel:'tip',
+      desc:'Switches USB port function: <b>USB DEVICE</b> = transfer to PC. <b>POWER</b> = charging. <b>USB HOST</b> = LAN adapter.',
+      yes:'Transfer to PC: USB DEVICE. Ethernet: USB HOST.', no:'Both functions at once — you must switch',
+      tip:'Transfer to PC: USB DEVICE. Ethernet streaming: USB HOST + LAN adapter.', def:'USB DEVICE' } },
+  { id:'datetime', cat:'others', badge:'b-safe',
+    sk:{ name:'[DATE/TIME]', path:'MENU > OTHERS > DATE/TIME', badgeLabel:'safe default',
+      desc:'Dátum, čas a časová zóna. Zapisuje sa do metadát každého klipu — dôležité pre organizáciu záberov.',
+      yes:'Prvé zapnutie, po dlhom odložení kamery', no:'—',
+      tip:'Nastav pri prvom zapnutí. Skontroluj vždy pred dôležitým natáčaním.', def:'nenastavené' },
+    en:{ name:'[DATE/TIME]', path:'MENU > OTHERS > DATE/TIME', badgeLabel:'safe default',
+      desc:'Date, time and timezone. Written into the metadata of every clip — important for organising footage.',
+      yes:'First power-on, after the camera has been stored', no:'—',
+      tip:'Set on first power-on. Check before every important shoot.', def:'not set' } }
+];
+
+// ─── PRESETS DATA ────────────────────────────────────────────────
+const presetsData = {
+  sk:[
+    { id:'arch', icon:'&#127963;', name:'Architektúra / Statív', desc:'Čisté ostré zábery budov a priestorov na statíve Sirui SQ75.',
+      settings:{ FREQUENCY:'50Hz','REC FORMAT':'4K 25p MOV', SHUTTER:'1/50s', GAMMA:'HLG','WHITE BALANCE':'5600K', OIS:'OFF', ND:'podľa svetla', IRIS:'f5.6–f8', FOCUS:'MF hyperfocal', PEAKING:'ON' } },
+    { id:'handheld', icon:'&#128247;', name:'Handheld / Run-and-gun', desc:'Rýchle reportážne natáčanie z ruky, dynamické scény.',
+      settings:{ FREQUENCY:'50Hz','REC FORMAT':'4K 25p MP4', SHUTTER:'1/50s', GAMMA:'HD','WHITE BALANCE':'ATW', OIS:'MODE 1', ND:'AUTO', FOCUS:'AF + FACE' } },
+    { id:'interview', icon:'&#127908;', name:'Interview / Rozhovor', desc:'Statická kamera, čistý obraz, priorita zvuku a tváre.',
+      settings:{ FREQUENCY:'50Hz','REC FORMAT':'4K 25p MOV', SHUTTER:'1/50s', GAMMA:'HLG','WHITE BALANCE':'AWB zamknúť', OIS:'OFF', FOCUS:'AF + FACE DETECT','INPUT LEVEL':'-12dB','PRE REC':'ON' } },
+    { id:'lowlight', icon:'&#127755;', name:'Low Light / Večer', desc:'Nočné scény, interiéry s nízkym svetlom.',
+      settings:{ FREQUENCY:'50Hz','REC FORMAT':'4K 25p MOV', SHUTTER:'1/25–1/50s', GAMMA:'HLG','WHITE BALANCE':'VAR manuál', OIS:'MODE 1', ND:'OFF', GAIN:'max 12dB', IRIS:'f2.8–f4' } },
+    { id:'slowmo', icon:'&#127944;', name:'Slow Motion', desc:'Spomalené zábery pohybu, motorky, šport, voda.',
+      settings:{ FREQUENCY:'50Hz','REC FORMAT':'FHD 100fps / 4K 50p', SHUTTER:'1/200s', GAMMA:'HD','WHITE BALANCE':'5600K', OIS:'MODE 1', ND:'na slnku zapnúť' } },
+    { id:'youtube', icon:'&#128252;', name:'YouTube Ready', desc:'Optimalizované pre priamy YouTube upload bez gradu.',
+      settings:{ FREQUENCY:'50Hz','REC FORMAT':'MP4 4K 25p', SHUTTER:'1/50s', GAMMA:'HD','WHITE BALANCE':'AWB', ND:'AUTO', FOCUS:'AF','AUDIO LEVEL':'-12dB' } }
+  ],
+  en:[
+    { id:'arch', icon:'&#127963;', name:'Architecture / Tripod', desc:'Sharp, clean shots of buildings and spaces on the Sirui SQ75 tripod.',
+      settings:{ FREQUENCY:'50Hz','REC FORMAT':'4K 25p MOV', SHUTTER:'1/50s', GAMMA:'HLG','WHITE BALANCE':'5600K', OIS:'OFF', ND:'adjust to light', IRIS:'f5.6–f8', FOCUS:'MF hyperfocal', PEAKING:'ON' } },
+    { id:'handheld', icon:'&#128247;', name:'Handheld / Run-and-gun', desc:'Fast documentary-style shooting, dynamic scenes.',
+      settings:{ FREQUENCY:'50Hz','REC FORMAT':'4K 25p MP4', SHUTTER:'1/50s', GAMMA:'HD','WHITE BALANCE':'ATW', OIS:'MODE 1', ND:'AUTO', FOCUS:'AF + FACE' } },
+    { id:'interview', icon:'&#127908;', name:'Interview', desc:'Static camera, clean image, audio and face detection priority.',
+      settings:{ FREQUENCY:'50Hz','REC FORMAT':'4K 25p MOV', SHUTTER:'1/50s', GAMMA:'HLG','WHITE BALANCE':'AWB lock', OIS:'OFF', FOCUS:'AF + FACE DETECT','INPUT LEVEL':'-12dB','PRE REC':'ON' } },
+    { id:'lowlight', icon:'&#127755;', name:'Low Light / Night', desc:'Night scenes and interiors with low ambient light.',
+      settings:{ FREQUENCY:'50Hz','REC FORMAT':'4K 25p MOV', SHUTTER:'1/25–1/50s', GAMMA:'HLG','WHITE BALANCE':'VAR manual', OIS:'MODE 1', ND:'OFF', GAIN:'max 12dB', IRIS:'f2.8–f4' } },
+    { id:'slowmo', icon:'&#127944;', name:'Slow Motion', desc:'Slowed motion — motorcycles, sport, water.',
+      settings:{ FREQUENCY:'50Hz','REC FORMAT':'FHD 100fps / 4K 50p', SHUTTER:'1/200s', GAMMA:'HD','WHITE BALANCE':'5600K', OIS:'MODE 1', ND:'enable in sunlight' } },
+    { id:'youtube', icon:'&#128252;', name:'YouTube Ready', desc:'Optimised for direct YouTube upload without grading.',
+      settings:{ FREQUENCY:'50Hz','REC FORMAT':'MP4 4K 25p', SHUTTER:'1/50s', GAMMA:'HD','WHITE BALANCE':'AWB', ND:'AUTO', FOCUS:'AF','AUDIO LEVEL':'-12dB' } }
+  ]
+};
+
+// ─── TROUBLES DATA ───────────────────────────────────────────────
+const troublesData = {
+  sk:[
+    { icon:'&#9728;', title:'Obraz je preexponovaný (príliš jasný)',
+      fixes:['Zapni ND filter — začni s ND 1/4','Skráť čas uzávierky (napr. z 1/50 na 1/100)','Zmenši clonu (väčšie f-číslo, napr. f8 namiesto f4)','Zníženie GAIN / ISO na 0dB','Skontroluj Zebra — červené oblasti = preexponované'] },
+    { icon:'&#127769;', title:'Obraz je podexponovaný (príliš tmavý)',
+      fixes:['Vypni ND filter','Predĺž čas uzávierky (1/25s namiesto 1/50s)','Otvor clonu (menšie f-číslo, napr. f2.8)','Zvýš GAIN opatrne (max 12–18dB)','Pridaj externé svetlo'] },
+    { icon:'&#128247;', title:'Obraz sa trasie na statíve',
+      fixes:['OIS = OFF — povinne na statíve!','Skontroluj či sú nohy pevne zatiahnuté','Skontroluj ground spreader — musí byť rozložený','Použi HC-ROP app namiesto tlačidla REC','Počkaj 2–3 sekundy po stlačení REC'] },
+    { icon:'&#127775;', title:'Farby sa menia počas záberu',
+      fixes:['Zmeň WHITE BALANCE z ATW na AWB alebo manuálnu hodnotu','Zamkni WB pred záberom','Pri zmiešanom svetle: nastav VAR manuálne','Skontroluj GAMMA MODE'] },
+    { icon:'&#127908;', title:'Zvuk je skreslený / clipping',
+      fixes:['Zníž INPUT LEVEL — sleduj VU meter, drž okolo -12dB','Peak indikátor nesmie byť červený','Skontroluj INPUT SELECT — LINE vs MIC','Vypni AGC a nastav manuálne'] },
+    { icon:'&#128263;', title:'Zvuk sa nenahrává / je tichý',
+      fixes:['Skontroluj INPUT SELECT — MIC / LINE / +48V','Pre kondenzátorový mikrofón: zapni +48V phantom','Zvýš INPUT LEVEL manuálne','Skontroluj fyzické pripojenie XLR kábla'] },
+    { icon:'&#128250;', title:'Obraz je rozmazaný',
+      fixes:['Skontroluj FOCUS MODE — AF vs MF','Ak MF: zapni PEAKING a doostri ručne','Dlhý zoom = menšia hĺbka ostrosti','Vyčisti objektív — kondenzácia, odtlačky'] },
+    { icon:'&#128260;', title:'Kamera nahráva zle fps / chýba 25fps',
+      fixes:['FREQUENCY musí byť 50.00Hz (nie 59.94Hz)','Zmena FREQUENCY vymaže kartu — záloha!','Skontroluj REC FORMAT po zmene frekvencie','Reštartuj kameru po zmene'] },
+    { icon:'&#128241;', title:'WiFi / streaming nefunguje',
+      fixes:['WLAN zapnutý v MENU > NETWORK > WLAN','Skontroluj SSID a heslo','Pre YouTube Live: RTMP + správny stream key','Ethernet je stabilnejší ako WiFi','Port 1935 pre RTMP musí byť otvorený'] },
+    { icon:'&#128190;', title:'SD karta nie je rozpoznaná',
+      fixes:['Karta musí byť V60 alebo vyššie pre 4K 4:2:2 10bit','Naformátuj kartu v kamere (nie v PC!)','Vyskúšaj inú kartu','Skontroluj kontakty karty','Kingston Canvas React Plus V60: plná kompatibilita'] }
+  ],
+  en:[
+    { icon:'&#9728;', title:'Image is overexposed (too bright)',
+      fixes:['Enable ND filter — start with ND 1/4','Increase shutter speed (e.g. from 1/50 to 1/100)','Stop down the aperture (higher f-number, e.g. f8 instead of f4)','Reduce GAIN / ISO to 0dB','Check Zebra — highlighted areas = overexposed'] },
+    { icon:'&#127769;', title:'Image is underexposed (too dark)',
+      fixes:['Remove ND filter','Slow down shutter speed (1/25s instead of 1/50s)','Open up aperture (lower f-number, e.g. f2.8)','Increase GAIN carefully (max 12–18dB)','Add external lighting'] },
+    { icon:'&#128247;', title:'Image shakes on tripod',
+      fixes:['OIS = OFF — mandatory on tripod!','Check that all leg sections are locked tight','Check ground spreader — must be deployed','Use HC-ROP app instead of pressing the REC button','Wait 2–3 seconds after pressing REC'] },
+    { icon:'&#127775;', title:'Colors shift during recording',
+      fixes:['Change WHITE BALANCE from ATW to AWB or a manual value','Lock WB before rolling','Mixed light: set VAR manually','Check GAMMA MODE setting'] },
+    { icon:'&#127908;', title:'Audio is distorted / clipping',
+      fixes:['Lower INPUT LEVEL — watch VU meter, keep around -12dB','Peak indicator must not go red','Check INPUT SELECT — LINE vs MIC','Disable AGC and set level manually'] },
+    { icon:'&#128263;', title:'No audio / audio is very quiet',
+      fixes:['Check INPUT SELECT — MIC / LINE / +48V','Condenser microphone: enable +48V phantom power','Raise INPUT LEVEL manually','Check the XLR cable connection physically'] },
+    { icon:'&#128250;', title:'Image is out of focus',
+      fixes:['Check FOCUS MODE — AF vs MF','If MF: enable PEAKING and focus manually','Long zoom = shallower depth of field','Clean the lens — condensation, fingerprints'] },
+    { icon:'&#128260;', title:'Wrong frame rate / missing 25fps',
+      fixes:['FREQUENCY must be 50.00Hz (not 59.94Hz)','Changing FREQUENCY erases the card — back up first!','Check REC FORMAT after changing frequency','Restart the camera after the change'] },
+    { icon:'&#128241;', title:'WiFi / streaming not working',
+      fixes:['WLAN enabled in MENU > NETWORK > WLAN','Check SSID and password','For YouTube Live: RTMP + correct stream key','Ethernet is more stable than WiFi','Port 1935 must be open for RTMP'] },
+    { icon:'&#128190;', title:'SD card not recognised',
+      fixes:['Card must be V60 or higher for 4K 4:2:2 10bit','Format card in the camera (not on a PC!)','Try a different card','Clean the card contacts','Kingston Canvas React Plus V60: full compatibility'] }
+  ]
+};
+
+// ─── CHECKLIST DATA ──────────────────────────────────────────────
+const checklistData = {
+  sk:[
+    { group:'Vybavenie', items:[
+      { id:'bat', label:'Batéria nabitá', sub:'Aspoň 2 plné batérie pre dlhšie natáčanie' },
+      { id:'card', label:'SD karta vložená a naformátovaná', sub:'Formátuj v kamere pred každou zákazkou' },
+      { id:'card2', label:'Záložná SD karta', sub:'Slot 2 pre SIMUL REC pri dôležitých zákazkách' },
+      { id:'tripod', label:'Statív pevne zložený a zatiahnutý', sub:'Spreader rozložený, všetky sekcie pevné' }
+    ]},
+    { group:'Nahrávanie', items:[
+      { id:'freq', label:'FREQUENCY = 50Hz', sub:'Európsky štandard, dostupné 25/50fps' },
+      { id:'recfmt', label:'REC FORMAT nastavený', sub:'MOV 4K 25p pre YouTube, 50p pre slow-mo' },
+      { id:'shutter', label:'SHUTTER = 1/50s (pri 25fps)', sub:'Pravidlo 180° — filmový look' },
+      { id:'gamma', label:'GAMMA = HLG alebo HD', sub:'HLG pre exteriér, HD pre priamy upload' }
+    ]},
+    { group:'Obraz', items:[
+      { id:'ois', label:'OIS = OFF (na statíve)', sub:'OIS na statíve = mikrotrasenie' },
+      { id:'wb', label:'White Balance nastavená', sub:'5600K vonku, 3200K interiér žiarovky' },
+      { id:'nd', label:'ND filter podľa svetla', sub:'Vonku na slnku: ND 1/4 alebo 1/16' },
+      { id:'focus', label:'Fokus skontrolovaný', sub:'MF + Peaking alebo AF + test záber' },
+      { id:'zebra', label:'Zebra zapnutá (voliteľné)', sub:'Zebra2 na 100% pre kontrolu expozície' }
+    ]},
+    { group:'Zvuk', items:[
+      { id:'audiosel', label:'INPUT SELECT = správny zdroj', sub:'MIC / +48V podľa mikrofónu' },
+      { id:'audiolevel', label:'Zvukový level skontrolovaný', sub:'Reč pri -12dB, žiadna červená zóna' },
+      { id:'windcut', label:'Wind Noise Cut — vonku zapnúť', sub:'Interiér: vypnutý' }
+    ]},
+    { group:'Test pred natáčaním', items:[
+      { id:'testrec', label:'Testovací záber nahraný a skontrolovaný', sub:'Obraz, zvuk, fps, expozícia — všetko OK?' },
+      { id:'cardspace', label:'Dostatok miesta na karte', sub:'4K 25p MOV: ~25GB/hodina' }
+    ]}
+  ],
+  en:[
+    { group:'Equipment', items:[
+      { id:'bat', label:'Battery charged', sub:'At least 2 full batteries for longer shoots' },
+      { id:'card', label:'SD card inserted and formatted', sub:'Format in the camera before every job' },
+      { id:'card2', label:'Backup SD card', sub:'Slot 2 for SIMUL REC on important jobs' },
+      { id:'tripod', label:'Tripod assembled and locked', sub:'Spreader deployed, all sections tight' }
+    ]},
+    { group:'Recording', items:[
+      { id:'freq', label:'FREQUENCY = 50Hz', sub:'European standard, enables 25/50fps' },
+      { id:'recfmt', label:'REC FORMAT set', sub:'MOV 4K 25p for YouTube, 50p for slow-mo' },
+      { id:'shutter', label:'SHUTTER = 1/50s (at 25fps)', sub:'180-degree rule — cinematic look' },
+      { id:'gamma', label:'GAMMA = HLG or HD', sub:'HLG for exteriors, HD for direct upload' }
+    ]},
+    { group:'Image', items:[
+      { id:'ois', label:'OIS = OFF (on tripod)', sub:'OIS on tripod = micro-vibration' },
+      { id:'wb', label:'White balance set', sub:'5600K outdoors, 3200K tungsten interior' },
+      { id:'nd', label:'ND filter adjusted to light', sub:'Bright sunlight: ND 1/4 or 1/16' },
+      { id:'focus', label:'Focus verified', sub:'MF + Peaking or AF + test shot' },
+      { id:'zebra', label:'Zebra enabled (optional)', sub:'Zebra2 at 100% to check for overexposure' }
+    ]},
+    { group:'Audio', items:[
+      { id:'audiosel', label:'INPUT SELECT = correct source', sub:'MIC / +48V depending on microphone' },
+      { id:'audiolevel', label:'Audio level checked', sub:'Speech at -12dB, no red zone' },
+      { id:'windcut', label:'Wind Noise Cut — enable outdoors', sub:'Indoors: off' }
+    ]},
+    { group:'Pre-shoot test', items:[
+      { id:'testrec', label:'Test recording reviewed', sub:'Image, audio, fps, exposure — all OK?' },
+      { id:'cardspace', label:'Enough space on card', sub:'4K 25p MOV: ~25GB/hour' }
+    ]}
+  ]
+};
+
+// ─── STATE ───────────────────────────────────────────────────────
+let lang = localStorage.getItem('hcx2-lang') || 'en';
+let favs = JSON.parse(localStorage.getItem('hcx2-favs') || '[]');
+let checkState = JSON.parse(localStorage.getItem('hcx2-check') || '{}');
+let themeMode = localStorage.getItem('hcx2-theme') || 'auto';
+let currentSection = 'home';
+let menuFilter = 'all';
+
+// ─── THEME ───────────────────────────────────────────────────────
+function applyTheme() {
+  const labels = { auto:'Auto', light:'Light', dark:'Dark' };
+  if (themeMode === 'light') document.documentElement.setAttribute('data-theme','light');
+  else if (themeMode === 'dark') document.documentElement.setAttribute('data-theme','dark');
+  else document.documentElement.removeAttribute('data-theme');
+  document.getElementById('theme-btn').textContent = labels[themeMode];
+}
+function cycleTheme() {
+  const order = ['auto','light','dark'];
+  themeMode = order[(order.indexOf(themeMode)+1)%3];
+  localStorage.setItem('hcx2-theme', themeMode);
+  applyTheme();
+}
+
+// ─── LANGUAGE ────────────────────────────────────────────────────
+function toggleLang() {
+  lang = lang === 'sk' ? 'en' : 'sk';
+  localStorage.setItem('hcx2-lang', lang);
+  applyLang();
+}
+
+function t(key) { return T[lang][key] || T['en'][key] || key; }
+
+function applyLang() {
+  // Update html lang attr
+  document.documentElement.lang = lang;
+  // Update lang button
+  if (lang === 'sk') {
+    document.getElementById('lang-flag').innerHTML = '&#127480;&#127472;';
+    document.getElementById('lang-code').textContent = 'SK';
+  } else {
+    document.getElementById('lang-flag').innerHTML = '&#127468;&#127463;';
+    document.getElementById('lang-code').textContent = 'EN';
+  }
+  // Update search input
+  document.getElementById('search').placeholder = t('search_placeholder');
+  document.getElementById('search-hint').textContent = t('search_hint');
+  // Hero
+  document.getElementById('hero-badge').textContent = t('hero_badge');
+  document.getElementById('hero-h1').innerHTML = t('hero_h1');
+  document.getElementById('hero-p').textContent = t('hero_p');
+  // Footer
+  document.getElementById('footer-text').textContent = t('footer_text');
+  document.querySelector('[data-i="footer_official"]').textContent = t('footer_official');
+  // data-i elements
+  document.querySelectorAll('[data-i]').forEach(el => {
+    const key = el.getAttribute('data-i');
+    const val = t(key);
+    if (val) el.textContent = val;
+  });
+  // Re-render all dynamic sections
+  renderNav();
+  renderHome();
+  renderPresets();
+  renderMenu();
+  renderCompare();
+  renderTrouble();
+  renderChecklist();
+  if (currentSection === 'favs') renderFavs();
+  updateFavsBadge();
+}
+
+// ─── NAVIGATION ──────────────────────────────────────────────────
+function renderNav() {
+  const keys = ['home','presets','menu','compare','trouble','checklist','favs'];
+  const icons = ['&#127968;','&#9889;','&#9881;','&#9878;','&#128269;','&#9989;','&#11088;'];
+  document.getElementById('nav-inner').innerHTML = keys.map((k,i) =>
+    `<button class="nav-btn ${currentSection===k?'active':''}" id="navbtn-${k}" onclick="showSection('${k}',this)">${icons[i]} ${t('nav_'+k)}</button>`
+  ).join('');
+  updateFavsBadge();
+}
+
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  const sec = document.getElementById('section-'+id);
+  if (sec) sec.classList.add('active');
+  if (btn) btn.classList.add('active');
+  currentSection = id;
+  const isHome = id === 'home';
+  document.getElementById('hero-section').style.display = isHome ? '' : 'none';
+  document.getElementById('stats-bar').style.display = isHome ? '' : 'none';
+  const s = document.getElementById('search');
+  if (s) s.value = '';
+  if (id === 'favs') renderFavs();
+  window.scrollTo(0,0);
+}
+
+// ─── HOME ────────────────────────────────────────────────────────
+function renderHome() {
+  const s = document.getElementById('section-home');
+  const L = lang;
+  s.innerHTML = `
+  <div class="setup-banner">
+    <h3>${t('setup_title')}</h3>
+    <p>${t('setup_desc')}</p>
+    <div class="setup-steps">
+      <div class="setup-step"><div class="setup-step-num">1.</div><div class="setup-step-val">FREQUENCY 50Hz</div></div>
+      <div class="setup-step"><div class="setup-step-num">2.</div><div class="setup-step-val">OIS = OFF</div></div>
+      <div class="setup-step"><div class="setup-step-num">3.</div><div class="setup-step-val">REC 4K 25p MOV</div></div>
+      <div class="setup-step"><div class="setup-step-num">4.</div><div class="setup-step-val">GAMMA = HLG</div></div>
+      <div class="setup-step"><div class="setup-step-num">5.</div><div class="setup-step-val">WB = 5600K</div></div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:28px;">
+    ${[['presets','&#9889;','home_presets','home_presets_desc'],['menu','&#9881;','home_menu','home_menu_desc'],
+       ['trouble','&#128269;','home_trouble','home_trouble_desc'],['checklist','&#9989;','home_checklist','home_checklist_desc']].map(([id,ic,tk,dk])=>`
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:20px;box-shadow:var(--shadow-sm);cursor:pointer;" onclick="showSection('${id}',document.getElementById('navbtn-${id}'))">
+      <div style="font-size:28px;margin-bottom:8px;">${ic}</div>
+      <div style="font-size:15px;font-weight:600;margin-bottom:4px;">${t(tk)}</div>
+      <div style="font-size:12px;color:var(--text-secondary);">${t(dk)}</div>
+    </div>`).join('')}
+  </div>
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:20px;box-shadow:var(--shadow-sm);">
+    <div style="font-size:14px;font-weight:600;margin-bottom:12px;">${t('mistakes_title')}</div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      ${[['danger','err1'],['danger','err2'],['warning','err3'],['warning','err4']].map(([type,key])=>`
+      <div style="display:flex;align-items:flex-start;gap:10px;padding:10px;background:var(--${type}-light);border-radius:var(--r-md);border:1px solid rgba(${type==='danger'?'255,59,48':'255,149,0'},.12);">
+        <span style="font-size:16px;">&#9888;</span>
+        <div><span style="font-size:13px;font-weight:500;color:var(--${type}-text);">${t(key+'_title')}</span><br>
+        <span style="font-size:12px;color:var(--text-secondary);">${t(key+'_desc')}</span></div>
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+// ─── MENU ────────────────────────────────────────────────────────
+function renderMenu() {
+  const cats = ['all','scene','audio','rec','output','network','others'];
+  const filterKeys = ['filter_all','filter_scene','filter_audio','filter_rec','filter_output','filter_network','filter_others'];
+  document.getElementById('menu-filters').innerHTML = cats.map((c,i) =>
+    `<button class="btn-secondary" style="font-size:12px;padding:6px 12px;${menuFilter===c?'background:var(--accent);color:#fff;border-color:var(--accent);':''}"
+      id="filter-${c}" onclick="filterMenu('${c}')">${t(filterKeys[i])}</button>`
+  ).join('');
+  const filtered = menuFilter === 'all' ? menuItems : menuItems.filter(d => d.cat === menuFilter);
+  renderMenuList(filtered, document.getElementById('menu-list'), 'menu');
+}
+
+function filterMenu(cat) {
+  menuFilter = cat;
+  renderMenu();
+}
+
+function renderMenuList(items, container, prefix) {
+  const pfx = prefix || 'menu';
+  container.innerHTML = items.length === 0
+    ? `<div style="text-align:center;padding:40px;color:var(--text-tertiary)">${lang==='sk'?'Nič nenájdené':'No results found'}</div>`
+    : items.map(d => renderItem(d, pfx)).join('');
+}
+
+function renderItem(d, prefix) {
+  const pfx = prefix || 'menu';
+  const uid = pfx + '-' + d.id;
+  const ld = d[lang] || d.en;
+  const isFav = favs.includes(d.id);
+  const catKey = 'cat_' + d.cat;
+  return `<div class="item" id="item-${uid}">
+    <div class="item-hdr" onclick="toggleItem('${uid}')">
+      <div class="item-dot"></div>
+      <div class="item-left">
+        <div class="item-name">${ld.name}</div>
+        <div class="item-path">${ld.path}</div>
+      </div>
+      <div class="item-badges">
+        <span class="badge ${d.badge}">${ld.badgeLabel}</span>
+        <span class="badge b-safe" style="font-size:10px;color:var(--text-tertiary)">${t(catKey)}</span>
+      </div>
+      <button class="fav-btn ${isFav?'active':''}" onclick="toggleFav(event,'${d.id}')">${isFav?'&#11088;':'&#9734;'}</button>
+      <span class="chevron">&#9654;</span>
+    </div>
+    <div class="item-body">
+      <p class="item-desc">${ld.desc}</p>
+      <div class="when-grid">
+        <div class="when-box when-yes"><div class="when-yes-title">&#10003; ${t('when_yes')}</div><p>${ld.yes}</p></div>
+        <div class="when-box when-no"><div class="when-no-title">&#10005; ${t('when_no')}</div><p>${ld.no || '—'}</p></div>
+      </div>
+      <div class="item-tip"><span>&#9679;</span><span>${ld.tip}</span></div>
+      <div class="item-default">${t('default_label')}: <span class="default-val">${ld.def}</span></div>
+    </div>
+  </div>`;
+}
+
+function toggleItem(uid) {
+  const el = document.getElementById('item-'+uid);
+  if (el) el.classList.toggle('open');
+}
+
+// ─── PRESETS ────────────────────────────────────────────────────
+function renderPresets() {
+  const list = presetsData[lang] || presetsData.en;
+  document.getElementById('presets-grid').innerHTML = list.map(p => `
+    <div class="preset-card">
+      <div class="preset-icon">${p.icon}</div>
+      <div class="preset-name">${p.name}</div>
+      <div class="preset-desc">${p.desc}</div>
+      <div class="preset-settings">
+        ${Object.entries(p.settings).map(([k,v]) => `
+          <div class="preset-row"><span class="preset-key">${k}</span><span class="preset-val">${v}</span></div>`).join('')}
+      </div>
+      <div class="preset-actions">
+        <button class="btn-primary" onclick='copyPreset(${JSON.stringify(p)})'>${t('btn_copy')}</button>
+      </div>
+    </div>`).join('');
+}
+
+function copyPreset(p) {
+  const text = p.name.toUpperCase() + '\n' + Object.entries(p.settings).map(([k,v])=>`${k}: ${v}`).join('\n');
+  navigator.clipboard.writeText(text).then(()=>showToast(t('copied'))).catch(()=>showToast(t('copied')));
+}
+
+// ─── COMPARE ────────────────────────────────────────────────────
+function renderCompare() {
+  const sk = lang === 'sk';
+  const c = document.getElementById('compare-content');
+  c.innerHTML = `
+  <div class="compare-section">
+    <div class="compare-title">${t('compare_gamma_title')}</div>
+    <table class="compare-table">
+      <tr><th>${t('th_mode')}</th><th>${t('th_dynrange')}</th><th>${t('th_post')}</th><th>${t('th_ideal')}</th></tr>
+      <tr><td class="col-name">HD</td><td>${sk?'Štandard (9 stopov)':'Standard (9 stops)'}</td><td>${sk?'Žiadna nutná':'None required'}</td><td>${sk?'Priamy YouTube upload':'Direct YouTube upload'}</td></tr>
+      <tr><td class="col-name">HLG<span class="rec-tag">${t('rec_tag_arch')}</span></td><td>${sk?'Vysoký (12 stopov)':'High (12 stops)'}</td><td>${sk?'Minimálna alebo žiadna':'Minimal or none'}</td><td>${sk?'Architektúra, exteriér, HDR':'Architecture, exteriors, HDR'}</td></tr>
+      <tr><td class="col-name">V-Log</td><td>${sk?'Maximálny (13 stopov)':'Maximum (13 stops)'}</td><td>${sk?'Nutná (LUT, grading)':'Required (LUT, grading)'}</td><td>${sk?'Platené produkcie, filmový look':'Paid productions, cinematic look'}</td></tr>
+    </table>
+  </div>
+  <div class="compare-section">
+    <div class="compare-title">${t('compare_ois_title')}</div>
+    <table class="compare-table">
+      <tr><th>${t('th_situation')}</th><th>${t('th_ois')}</th><th>${t('th_reason')}</th></tr>
+      <tr><td>${sk?'Statív (Sirui SQ75)':'Tripod (Sirui SQ75)'}</td><td style="color:var(--danger-text);font-weight:600;">OFF</td><td>${sk?'OIS bojuje so statívom → mikrotrasenie':'OIS fights the tripod → micro-vibration'}</td></tr>
+      <tr><td>${sk?'Handheld, chôdza':'Handheld, walking'}</td><td style="color:var(--success-text);font-weight:600;">MODE 1</td><td>${sk?'5-osová stabilizácia výrazne pomáha':'5-axis stabilisation makes a big difference'}</td></tr>
+      <tr><td>${sk?'Pomalý handheld pan':'Slow handheld pan'}</td><td style="color:var(--success-text);font-weight:600;">MODE 2</td><td>${sk?'Aktívna len pri nahrávaní':'Active only during recording'}</td></tr>
+      <tr><td>${sk?'Gimbal (DJI)':'Gimbal (DJI)'}</td><td style="color:var(--danger-text);font-weight:600;">OFF</td><td>${sk?'Gimbal rieši stabilizáciu, OIS ruší':'Gimbal handles stabilisation, OIS interferes'}</td></tr>
+    </table>
+  </div>
+  <div class="compare-section">
+    <div class="compare-title">${t('compare_fps_title')}</div>
+    <table class="compare-table">
+      <tr><th>${t('th_fps')}</th><th>${t('th_shutter')}</th><th>${t('th_use')}</th><th>${t('th_size')}</th></tr>
+      <tr><td class="col-name">25p<span class="rec-tag">${t('rec_tag_25p')}</span></td><td>1/50s</td><td>${sk?'YouTube, architektúra, interview':'YouTube, architecture, interview'}</td><td>${sk?'Menší':'Smaller'}</td></tr>
+      <tr><td class="col-name">50p</td><td>1/100s</td><td>${sk?'Plynulý pohyb, slow-mo na 50% v editácii':'Smooth motion, slow-mo at 50% in edit'}</td><td>${sk?'Väčší':'Larger'}</td></tr>
+      <tr><td class="col-name">100p</td><td>1/200s</td><td>${sk?'Super slow-mo (4× spomalenie)':'Super slow-mo (4x slowdown)'}</td><td>${sk?'Najväčší':'Largest'}</td></tr>
+    </table>
+  </div>
+  <div class="compare-section">
+    <div class="compare-title">${t('compare_focus_title')}</div>
+    <table class="compare-table">
+      <tr><th>${t('th_focusmode')}</th><th>${t('th_when')}</th><th>${t('th_notwhen')}</th></tr>
+      <tr><td class="col-name">AF</td><td>${sk?'Interview, eventy, dynamické scény':'Interview, events, dynamic scenes'}</td><td>${sk?'Presný záber architektúry, môže huntovať':'Precise architecture shot, may hunt'}</td></tr>
+      <tr><td class="col-name">AF + FACE DETECT</td><td>${sk?'Interview, vlog, ľudia v pohybe':'Interview, vlog, people in motion'}</td><td>${sk?'Scény bez ľudí':'Scenes without people'}</td></tr>
+      <tr><td class="col-name">MF<span class="rec-tag">${t('rec_tag_mf')}</span></td><td>${sk?'Statív, hyperfocal, presná hĺbka ostrosti':'Tripod, hyperfocal, precise depth of field'}</td><td>${sk?'Rýchle akcie, handheld pohyb':'Fast action, handheld movement'}</td></tr>
+    </table>
+  </div>
+  <div class="compare-section">
+    <div class="compare-title">${t('compare_wb_title')}</div>
+    <table class="compare-table">
+      <tr><th>${t('th_wb')}</th><th>${t('th_temp')}</th><th>${t('th_use')}</th></tr>
+      <tr><td class="col-name">ATW</td><td>${sk?'Automaticky sleduje':'Tracks automatically'}</td><td>${sk?'Run-and-gun — POZOR: mení sa počas záberu':'Run-and-gun — WARNING: shifts during shot'}</td></tr>
+      <tr><td class="col-name">AWB</td><td>${sk?'Jednorázové auto':'One-shot auto'}</td><td>${sk?'Zamknutie farby pre statický záber':'Lock color for a static shot'}</td></tr>
+      <tr><td class="col-name">3200K</td><td>${sk?'Teplá žiarovka':'Warm tungsten'}</td><td>${sk?'Interiér, štúdio so žiarovkami':'Interior, studio with tungsten lights'}</td></tr>
+      <tr><td class="col-name">5600K<span class="rec-tag">${t('rec_tag_out')}</span></td><td>${sk?'Denné svetlo':'Daylight'}</td><td>${sk?'Architektúra vonku, oblačné denné svetlo':'Architecture outdoors, overcast daylight'}</td></tr>
+      <tr><td class="col-name">VAR</td><td>2000–15000K</td><td>${sk?'Zmiešané svetlá, precízna kontrola':'Mixed light sources, precise control'}</td></tr>
+    </table>
+  </div>`;
+}
+
+// ─── TROUBLESHOOTING ────────────────────────────────────────────
+function renderTrouble() {
+  const list = troublesData[lang] || troublesData.en;
+  document.getElementById('trouble-list').innerHTML = list.map((tr,i) => `
+    <div class="trouble-item" id="trouble-${i}">
+      <div class="trouble-hdr" onclick="toggleTrouble(${i})">
+        <span class="trouble-icon">${tr.icon}</span>
+        <span class="trouble-title">${tr.title}</span>
+        <span class="chevron">&#9654;</span>
+      </div>
+      <div class="trouble-body">
+        <div class="fix-list">
+          ${tr.fixes.map((f,j) => `<div class="fix-row"><div class="fix-num">${j+1}</div><div>${f}</div></div>`).join('')}
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function toggleTrouble(i) {
+  document.getElementById('trouble-'+i).classList.toggle('open');
+}
+
+// ─── CHECKLIST ──────────────────────────────────────────────────
+function renderChecklist() {
+  const data = checklistData[lang] || checklistData.en;
+  document.getElementById('checklist-wrap').innerHTML = data.map(g => {
+    const total = g.items.length;
+    const done = g.items.filter(item => checkState[item.id]).length;
+    return `<div class="checklist-group">
+      <div class="checklist-group-hdr">
+        <span class="checklist-group-title">${g.group}</span>
+        <span class="checklist-group-prog">${done}/${total}</span>
+      </div>
+      <div class="checklist-items">
+        ${g.items.map(item => `
+          <div class="check-item ${checkState[item.id]?'checked':''}" onclick="toggleCheck('${item.id}')">
+            <div class="check-box">${checkState[item.id]?'&#10003;':''}</div>
+            <div class="check-label">${item.label}<span class="check-sub">${item.sub}</span></div>
+          </div>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+  // Update button labels
+  document.querySelectorAll('[data-i="btn_reset"]').forEach(b => b.textContent = t('btn_reset'));
+  document.querySelectorAll('[data-i="btn_checkall"]').forEach(b => b.textContent = t('btn_checkall'));
+}
+
+function toggleCheck(id) {
+  checkState[id] = !checkState[id];
+  localStorage.setItem('hcx2-check', JSON.stringify(checkState));
+  renderChecklist();
+}
+
+function resetChecklist() {
+  checkState = {};
+  localStorage.setItem('hcx2-check', JSON.stringify(checkState));
+  renderChecklist();
+  showToast(t('btn_reset'));
+}
+
+function checkAll() {
+  const data = checklistData[lang] || checklistData.en;
+  data.forEach(g => g.items.forEach(item => { checkState[item.id] = true; }));
+  localStorage.setItem('hcx2-check', JSON.stringify(checkState));
+  renderChecklist();
+  showToast(t('btn_checkall'));
+}
+
+// ─── FAVOURITES ─────────────────────────────────────────────────
+function toggleFav(e, id) {
+  e.stopPropagation();
+  if (favs.includes(id)) favs = favs.filter(x => x !== id);
+  else favs.push(id);
+  localStorage.setItem('hcx2-favs', JSON.stringify(favs));
+  e.target.innerHTML = favs.includes(id) ? '&#11088;' : '&#9734;';
+  e.target.classList.toggle('active', favs.includes(id));
+  updateFavsBadge();
+  if (currentSection === 'favs') renderFavs();
+}
+
+function renderFavs() {
+  const list = document.getElementById('favs-list');
+  if (favs.length === 0) {
+    list.innerHTML = `<div class="empty-favs"><div class="empty-favs-icon">&#11088;</div><p>${t('favs_empty')}</p></div>`;
+    return;
+  }
+  const items = favs.map(id => menuItems.find(d => d.id === id)).filter(Boolean);
+  renderMenuList(items, list, 'favs');
+}
+
+function updateFavsBadge() {
+  const btn = document.getElementById('navbtn-favs');
+  if (btn) btn.innerHTML = `&#11088; ${t('nav_favs')}${favs.length>0?' ('+favs.length+')':''}`;
+}
+
+// ─── SEARCH ─────────────────────────────────────────────────────
+function handleSearch(q) {
+  const trimmed = q.trim();
+  if (!trimmed) {
+    if (currentSection === 'search') showSection('home', document.getElementById('navbtn-home'));
+    return;
+  }
+  const ql = trimmed.toLowerCase();
+  const matches = menuItems.filter(d => {
+    const ld = d[lang] || d.en;
+    return ld.name.toLowerCase().includes(ql) ||
+      ld.desc.replace(/<[^>]+>/g,'').toLowerCase().includes(ql) ||
+      ld.tip.toLowerCase().includes(ql) ||
+      ld.yes.toLowerCase().includes(ql) ||
+      (ld.path && ld.path.toLowerCase().includes(ql));
+  });
+  const cnt = matches.length;
+  const suffix = lang === 'sk' ? (cnt===1?t('search_fn1'):cnt<5?t('search_fn2'):t('search_fn5')) : t('search_fn5');
+  document.getElementById('search-result-title').textContent = `${t('search_result')} "${trimmed}": ${cnt} ${suffix}`;
+  renderMenuList(matches, document.getElementById('search-list'), 'search');
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('section-search').classList.add('active');
+  document.getElementById('hero-section').style.display = 'none';
+  document.getElementById('stats-bar').style.display = 'none';
+  currentSection = 'search';
+}
+
+// ─── TOAST ──────────────────────────────────────────────────────
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ─── KEYBOARD ───────────────────────────────────────────────────
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+    e.preventDefault();
+    document.getElementById('search').focus();
+  }
+  if (e.key === 'Escape') {
+    document.getElementById('search').value = '';
+    document.getElementById('search').blur();
+    if (currentSection === 'search') showSection('home', document.getElementById('navbtn-home'));
+  }
+});
+
+// ─── INIT ───────────────────────────────────────────────────────
+applyTheme();
+applyLang();
+</script>
+</body>
+</html>
