@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sk">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -310,7 +310,7 @@ kbd{background:var(--surface2);border:1px solid var(--border-strong);border-radi
     <p id="footer-text"></p>
     <div class="footer-links">
       <a href="https://av.jpn.support.panasonic.com/support/video/oi/X2/index.html" target="_blank" data-i="footer_official"></a>
-      <a href="https://github.com/peterfromslovakia/hcx2-guide" target="_blank">GitHub</a>
+      <a href="https://github.com/peterfromslovakia/panasonic-hc-x2-field-guide" target="_blank">GitHub</a>
     </div>
   </div>
 </footer>
@@ -1053,7 +1053,7 @@ function renderPresets() {
 
 function copyPreset(p) {
   const text = p.name.toUpperCase() + '\n' + Object.entries(p.settings).map(([k,v])=>`${k}: ${v}`).join('\n');
-  navigator.clipboard.writeText(text).then(()=>showToast(t('copied'))).catch(()=>showToast(t('copied')));
+  navigator.clipboard.writeText(text).then(()=>showToast(t('copied'))).catch(()=>showToast(lang==='sk'?'Kopírovanie zlyhalo':'Copy failed'));
 }
 
 // ─── COMPARE ────────────────────────────────────────────────────
@@ -1235,10 +1235,10 @@ function handleSearch(q) {
 
 // ─── TOAST ──────────────────────────────────────────────────────
 function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2500);
+  const toastEl = document.getElementById('toast');
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  setTimeout(() => toastEl.classList.remove('show'), 2500);
 }
 
 // ─── KEYBOARD ───────────────────────────────────────────────────

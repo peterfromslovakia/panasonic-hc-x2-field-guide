@@ -1,3 +1,14 @@
+[![GitHub Pages](https://img.shields.io/github/deployments/peterfromslovakia/panasonic-hc-x2-field-guide/github-pages?label=GitHub%20Pages)](https://peterfromslovakia.github.io/panasonic-hc-x2-field-guide/)
+![License](https://img.shields.io/badge/license-MIT-blue)
+![Version](https://img.shields.io/badge/version-v3.0-blue)
+![Language](https://img.shields.io/badge/html-single--file-orange)
+![Last commit](https://img.shields.io/github/last-commit/peterfromslovakia/panasonic-hc-x2-field-guide)
+
+[English](#english) · [Slovensky](#slovensky)
+
+---
+
+<a name="english"></a>
 # Panasonic HC-X2 — Field Guide
 
 Interactive settings guide for the Panasonic HC-X2 camera, built for real use in the field rather than reading a 300-page manual.
@@ -65,12 +76,6 @@ This is not a universal guide for everyone. It is built around a specific workfl
 
 ## Roadmap
 
-**v1.0** — Basic interactive guide, search, categories
-
-**v2.0** — Scenario presets, troubleshooting, checklist, favourites, dark mode, menu paths
-
-**v3.0** — Full bilingual support (English / Slovak), language toggle with flag
-
 **Planned** — PWA and offline mode, export to PDF
 
 ---
@@ -92,3 +97,69 @@ MIT License
 If you have an idea for improvement or find a bug, open an issue or pull request.
 
 Built as a practical tool for personal use. Hopefully useful to someone else as well.
+
+---
+
+<a name="slovensky"></a>
+# Panasonic HC-X2 — Field Guide
+
+Interaktívny sprievodca nastaveniami pre kameru Panasonic HC-X2, určený na reálne použitie v teréne — nie na čítanie 300-stranového manuálu.
+
+**Live demo:** https://peterfromslovakia.github.io/panasonic-hc-x2-field-guide/
+
+---
+
+## O projekte
+
+Projekt vznikol ako náhrada za oficiálny manuál výrobcu. Oficiálny manuál je podrobný, ale na lokácii nepraktický. Cieľom bol rýchly prehľad nastavení, ktoré pri natáčaní skutočne dávajú zmysel.
+
+Postupne pribudli vysvetlenia funkcií bežnou rečou, praktické odporúčania, hotové sety pre rôzne situácie, troubleshooting a checklist pred natáčaním. Z osobných poznámok sa stal tento interaktívny dvojjazyčný sprievodca.
+
+Nejde o oficiálnu dokumentáciu výrobcu.
+
+---
+
+## Pre koho je to
+
+- Používatelia Panasonic HC-X2
+- Ľudia, ktorí chcú rýchlo pochopiť nastavenia kamery bez štúdia manuálu
+- Tvorcovia obsahu pre YouTube, architektúru, eventy alebo dokumentáristiku
+
+---
+
+## Funkcie
+
+- Plná dvojjazyčná podpora — angličtina a slovenčina, prepínanie jedným kliknutím
+- Vyhľadávanie naprieč všetkými funkciami (klávesa `/`)
+- Presety pre 6 typov natáčania: architektúra, handheld, interview, slabé svetlo, slow motion, YouTube
+- Prehľad menu s vysvetlením každej z 28 funkcií
+- Presná cesta v menu ku každej položke
+- Použi keď / Nepoužívaj keď pre každú funkciu
+- Praktické tipy z reálneho natáčania
+- Troubleshooting: 10 bežných problémov s riešením krok za krokom
+- Checklist pred natáčaním ukladaný lokálne v prehliadači
+- Obľúbené cez localStorage
+- Tmavý / svetlý / automatický motív
+
+---
+
+## Spustenie lokálne
+
+Projekt je jednostránková HTML aplikácia bez závislostí a bez build krokov.
+```bash
+git clone https://github.com/peterfromslovakia/panasonic-hc-x2-field-guide.git
+cd panasonic-hc-x2-field-guide
+open index.html
+```
+
+---
+
+## Poznámky
+
+Nie je to univerzálny sprievodca pre každého. Je postavený na konkrétnom pracovnom postupe a osobných skúsenostiach, takže niektoré odporúčania nemusia platiť pre každého používateľa. Berte ho skôr ako praktický terénny sprievodca, nie teoretickú referenciu.
+
+---
+
+## Licencia
+
+MIT License
